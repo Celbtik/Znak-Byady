@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Беларуская літаратура - Галоўнае меню</title>
     <style>
-        /* --- ПЕРЕМЕННЫЕ ДЛЯ ТЕМ --- */
         :root {
             --bg-base: #0f171e;
             --bg-gradient: radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15), transparent 50%),
@@ -33,7 +32,6 @@
             --header-text: #1e3a8a;
         }
 
-        /* --- БАЗОВЫЕ СТИЛИ --- */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
@@ -52,7 +50,17 @@
             transition: background-color 0.5s, color 0.5s;
         }
 
-        /* --- ШАПКА --- */
+        /* --- ХОЛСТ ДЛЯ ЧАСТИЦ --- */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Отправляем на задний план */
+            pointer-events: none; /* Чтобы не мешал кликам */
+        }
+
         .header {
             width: 100%;
             max-width: 1000px;
@@ -93,6 +101,7 @@
             text-shadow: 0 0 25px rgba(241, 196, 15, 0.2);
             animation: fadeInDown 0.8s ease-out;
             transition: color 0.5s;
+            z-index: 1;
         }
         .subtitle {
             color: var(--text-muted);
@@ -100,9 +109,9 @@
             margin-bottom: 40px;
             text-align: center;
             animation: fadeInUp 0.8s ease-out;
+            z-index: 1;
         }
 
-        /* --- СЕТКА КАРТОЧЕК --- */
         .menu-container {
             display: flex;
             gap: 30px;
@@ -111,9 +120,9 @@
             align-items: flex-start;
             max-width: 1000px;
             animation: fadeIn 1s ease-out;
+            z-index: 1;
         }
 
-        /* --- СТИЛИ КАРТОЧЕК --- */
         .menu-card {
             background: var(--card-bg);
             border-radius: 24px;
@@ -133,7 +142,6 @@
         .menu-card.zamak { border-top: 4px solid #9b59b6; }
         .menu-card.znak { border-top: 4px solid #e74c3c; }
 
-        /* Наведение на карточку - плавное приближение */
         .menu-card:hover, .menu-card:focus-within {
             transform: translateY(-5px) scale(1.02);
         }
@@ -146,7 +154,6 @@
             border-color: rgba(231, 76, 60, 0.4);
         }
 
-        /* Заголовки карточек */
         .menu-card h2 {
             margin-bottom: 10px;
             font-size: 1.7em;
@@ -156,7 +163,6 @@
         .menu-card.zamak h2 { color: #9b59b6; }
         .menu-card.znak h2 { color: #e74c3c; }
 
-        /* Жирный шрифт и свечение заголовка при наведении */
         .menu-card:hover h2, .menu-card:focus-within h2 {
             font-weight: 900;
             color: var(--text-main);
@@ -172,7 +178,6 @@
         }
         .menu-card:hover p.desc { font-weight: 600; }
 
-        /* --- ВЫЕЗЖАЮЩЕЕ МЕНЮ --- */
         .submenu {
             max-height: 0;
             opacity: 0;
@@ -191,7 +196,6 @@
             margin-top: 15px;
         }
 
-        /* Кнопки внутри меню */
         .submenu a {
             text-decoration: none;
             color: var(--text-main);
@@ -209,11 +213,10 @@
             border-bottom: 1px solid transparent;
         }
 
-        /* Эффекты для пунктов меню */
         .submenu a:hover {
             background: var(--submenu-hover);
-            font-weight: 800; /* Жирный шрифт */
-            transform: scale(1.03) translateX(5px); /* Приближение */
+            font-weight: 800;
+            transform: scale(1.03) translateX(5px);
             backdrop-filter: blur(10px);
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
@@ -243,25 +246,24 @@
         }
         .menu-card:hover .hint, .menu-card:focus-within .hint { opacity: 0; }
 
-        /* --- АНИМАЦИИ --- */
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        /* --- МОБИЛЬНАЯ АДАПТАЦИЯ --- */
         @media (max-width: 768px) {
             h1 { font-size: 2.2em; }
             .menu-card { width: 100%; max-width: 400px; }
-            /* Отключаем ховер на телефонах */
             .menu-card:hover .submenu { max-height: 0; opacity: 0; margin-top: 0; }
             .menu-card:hover .hint { opacity: 1; }
-            /* Включаем открытие по клику */
             .menu-card.active-mobile .submenu { max-height: 400px; opacity: 1; margin-top: 15px; }
             .menu-card.active-mobile .hint { opacity: 0; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Холст для анимированного фона -->
+    <canvas id="particle-canvas"></canvas>
 
     <div class="header">
         <button class="btn-control" onclick="toggleTheme()" id="theme-btn">🌙 Тэма</button>
@@ -273,7 +275,7 @@
     
     <div class="menu-container">
         
-        <!-- ================= ЗАМАК АЛЬШАНСКІ ================= -->
+        <!-- ЗАМАК АЛЬШАНСКІ -->
         <div class="menu-card zamak" tabindex="0">
             <h2 data-be="Замак Альшанскі" data-ru="Замок Ольшанский">Замак Альшанскі</h2>
             <p class="desc" data-be="Твор Уладзіміра Караткевіча" data-ru="Произведение Владимира Короткевича">Твор Уладзіміра Караткевіча</p>
@@ -300,7 +302,7 @@
             </div>
         </div>
 
-        <!-- ================= ЗНАК БЯДЫ ================= -->
+        <!-- ЗНАК БЯДЫ -->
         <div class="menu-card znak" tabindex="0">
             <h2 data-be="Знак Бяды" data-ru="Знак Беды">Знак Бяды</h2>
             <p class="desc" data-be="Твор Васіля Быкава" data-ru="Произведение Василя Быкова">Твор Васіля Быкава</p>
@@ -332,19 +334,13 @@
     <script>
         // --- ЛОГИКА ЯЗЫКА ---
         let currentLang = localStorage.getItem('siteLang') || 'be';
-
         function updateMainText() {
-            document.querySelectorAll('[data-be]').forEach(el => {
-                el.innerHTML = el.getAttribute(`data-${currentLang}`);
-            });
-
-            // Добавляем ?lang=... к ссылкам, чтобы язык передавался дальше
+            document.querySelectorAll('[data-be]').forEach(el => { el.innerHTML = el.getAttribute(`data-${currentLang}`); });
             document.querySelectorAll('.link-item').forEach(link => {
                 let baseUrl = link.getAttribute('href').split('?')[0];
                 link.setAttribute('href', `${baseUrl}?lang=${currentLang}`);
             });
         }
-
         function toggleMainLanguage() {
             currentLang = currentLang === 'be' ? 'ru' : 'be';
             localStorage.setItem('siteLang', currentLang);
@@ -354,44 +350,93 @@
         // --- ЛОГИКА ТЕМЫ ---
         let currentTheme = localStorage.getItem('siteTheme') || 'dark';
         const themeBtn = document.getElementById('theme-btn');
-
         function applyTheme() {
             if (currentTheme === 'light') {
                 document.body.classList.add('light-theme');
-                if (currentLang === 'be') themeBtn.innerText = '☀️ Тэма';
-                else themeBtn.innerText = '☀️ Тема';
+                themeBtn.innerText = currentLang === 'be' ? '☀️ Тэма' : '☀️ Тема';
             } else {
                 document.body.classList.remove('light-theme');
-                if (currentLang === 'be') themeBtn.innerText = '🌙 Тэма';
-                else themeBtn.innerText = '🌙 Тема';
+                themeBtn.innerText = currentLang === 'be' ? '🌙 Тэма' : '🌙 Тема';
             }
         }
-
         function toggleTheme() {
             currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
             localStorage.setItem('siteTheme', currentTheme);
             applyTheme();
         }
 
-        // --- МОБИЛЬНАЯ АДАПТАЦИЯ (КЛИК ВМЕСТО НАВЕДЕНИЯ) ---
+        // --- МОБИЛЬНАЯ АДАПТАЦИЯ ---
         function setupMobileClick() {
             if (window.innerWidth <= 768) {
                 document.querySelectorAll('.menu-card').forEach(card => {
                     card.addEventListener('click', function(e) {
-                        // Если кликнули не по ссылке внутри, открываем/закрываем карточку
-                        if (!e.target.closest('a')) {
-                            this.classList.toggle('active-mobile');
-                        }
+                        if (!e.target.closest('a')) { this.classList.toggle('active-mobile'); }
                     });
                 });
             }
         }
 
-        // --- ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ ---
+        // --- АНИМИРОВАННЫЙ ФОН (ЧАСТИЦЫ) ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                // Цвет зависит от темы
+                ctx.fillStyle = document.body.classList.contains('light-theme') 
+                    ? `rgba(155, 89, 182, ${this.opacity})` // Фиолетовый для светлой
+                    : `rgba(192, 132, 252, ${this.opacity})`; // Неоновый для темной
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.floor((canvas.width * canvas.height) / 15000); // Количество зависит от размера экрана
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Запуск
         window.onload = function() {
             updateMainText();
             applyTheme();
             setupMobileClick();
+            initParticles();
+            animateParticles();
         };
         
         // Обновляем кнопку темы при смене языка
