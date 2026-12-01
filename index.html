@@ -18,7 +18,6 @@
             --header-text: #f1c40f;
             --glass-blur: blur(16px);
         }
-
         body.light-theme {
             --bg-base: #e2e8f0;
             --bg-gradient: radial-gradient(circle at 15% 50%, rgba(167, 139, 250, 0.2), transparent 50%),
@@ -31,225 +30,66 @@
             --submenu-hover: rgba(0, 0, 0, 0.08);
             --header-text: #1e3a8a;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-base);
             background-image: var(--bg-gradient);
             background-attachment: fixed;
             color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            padding-top: 90px;
-            overflow-x: hidden;
-            transition: background-color 0.5s, color 0.5s;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; padding: 20px; padding-top: 90px;
+            overflow-x: hidden; transition: background-color 0.5s, color 0.5s;
         }
-
-        /* --- ХОЛСТ ДЛЯ ЧАСТИЦ --- */
-        #particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1; /* Отправляем на задний план */
-            pointer-events: none; /* Чтобы не мешал кликам */
-        }
-
-        .header {
-            width: 100%;
-            max-width: 1000px;
-            display: flex;
-            justify-content: flex-end;
-            gap: 15px;
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            z-index: 10;
-        }
-        
+        #particle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        .header { width: 100%; max-width: 1000px; display: flex; justify-content: flex-end; gap: 15px; position: absolute; top: 20px; right: 20px; z-index: 10; }
         .btn-control {
-            padding: 10px 20px;
-            background: var(--card-bg);
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 0.95em;
-            cursor: pointer;
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            transition: all 0.3s ease;
+            padding: 10px 20px; background: var(--card-bg); color: var(--text-main);
+            border: 1px solid var(--card-border); border-radius: 30px; font-weight: bold;
+            font-size: 0.95em; cursor: pointer; backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur); transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
-        .btn-control:hover {
-            transform: scale(1.05);
-            background: var(--submenu-hover);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-        }
-
-        h1 {
-            color: var(--header-text);
-            font-size: 3.2em;
-            margin-bottom: 10px;
-            text-align: center;
-            text-shadow: 0 0 25px rgba(241, 196, 15, 0.2);
-            animation: fadeInDown 0.8s ease-out;
-            transition: color 0.5s;
-            z-index: 1;
-        }
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 1.2em;
-            margin-bottom: 40px;
-            text-align: center;
-            animation: fadeInUp 0.8s ease-out;
-            z-index: 1;
-        }
-
-        .menu-container {
-            display: flex;
-            gap: 30px;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: flex-start;
-            max-width: 1000px;
-            animation: fadeIn 1s ease-out;
-            z-index: 1;
-        }
-
+        .btn-control:hover { transform: scale(1.05); background: var(--submenu-hover); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+        h1 { color: var(--header-text); font-size: 3.2em; margin-bottom: 10px; text-align: center; text-shadow: 0 0 25px rgba(241, 196, 15, 0.2); animation: fadeInDown 0.8s ease-out; transition: color 0.5s; z-index: 1; }
+        .subtitle { color: var(--text-muted); font-size: 1.2em; margin-bottom: 40px; text-align: center; animation: fadeInUp 0.8s ease-out; z-index: 1; }
+        .menu-container { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; align-items: flex-start; max-width: 1000px; animation: fadeIn 1s ease-out; z-index: 1; }
         .menu-card {
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 30px;
-            width: 340px;
-            border: 1px solid var(--card-border);
-            display: flex;
-            flex-direction: column;
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
+            background: var(--card-bg); border-radius: 24px; padding: 30px; width: 340px;
+            border: 1px solid var(--card-border); display: flex; flex-direction: column;
+            backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
             transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            position: relative; overflow: hidden; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
         }
-
         .menu-card.zamak { border-top: 4px solid #9b59b6; }
         .menu-card.znak { border-top: 4px solid #e74c3c; }
-
-        .menu-card:hover, .menu-card:focus-within {
-            transform: translateY(-5px) scale(1.02);
-        }
-        .menu-card.zamak:hover, .menu-card.zamak:focus-within {
-            box-shadow: 0 15px 40px rgba(155, 89, 182, 0.25);
-            border-color: rgba(155, 89, 182, 0.4);
-        }
-        .menu-card.znak:hover, .menu-card.znak:focus-within {
-            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.25);
-            border-color: rgba(231, 76, 60, 0.4);
-        }
-
-        .menu-card h2 {
-            margin-bottom: 10px;
-            font-size: 1.7em;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
+        .menu-card:hover, .menu-card:focus-within { transform: translateY(-5px) scale(1.02); }
+        .menu-card.zamak:hover, .menu-card.zamak:focus-within { box-shadow: 0 15px 40px rgba(155, 89, 182, 0.25); border-color: rgba(155, 89, 182, 0.4); }
+        .menu-card.znak:hover, .menu-card.znak:focus-within { box-shadow: 0 15px 40px rgba(231, 76, 60, 0.25); border-color: rgba(231, 76, 60, 0.4); }
+        .menu-card h2 { margin-bottom: 10px; font-size: 1.7em; text-align: center; transition: all 0.3s ease; }
         .menu-card.zamak h2 { color: #9b59b6; }
         .menu-card.znak h2 { color: #e74c3c; }
-
-        .menu-card:hover h2, .menu-card:focus-within h2 {
-            font-weight: 900;
-            color: var(--text-main);
-            text-shadow: 0 0 15px currentColor;
-        }
-
-        .menu-card p.desc {
-            font-size: 0.95em;
-            color: var(--text-muted);
-            text-align: center;
-            margin-bottom: 20px;
-            transition: font-weight 0.3s;
-        }
+        .menu-card:hover h2, .menu-card:focus-within h2 { font-weight: 900; color: var(--text-main); text-shadow: 0 0 15px currentColor; }
+        .menu-card p.desc { font-size: 0.95em; color: var(--text-muted); text-align: center; margin-bottom: 20px; transition: font-weight 0.3s; }
         .menu-card:hover p.desc { font-weight: 600; }
-
-        .submenu {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .menu-card:hover .submenu, 
-        .menu-card:focus-within .submenu,
-        .menu-card.active-mobile .submenu {
-            max-height: 400px;
-            opacity: 1;
-            margin-top: 15px;
-        }
-
+        .submenu { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; gap: 12px; }
+        .menu-card:hover .submenu, .menu-card:focus-within .submenu, .menu-card.active-mobile .submenu { max-height: 400px; opacity: 1; margin-top: 15px; }
         .submenu a {
-            text-decoration: none;
-            color: var(--text-main);
-            background: var(--submenu-bg);
-            padding: 14px 18px;
-            border-radius: 12px;
-            font-size: 0.95em;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-left: 3px solid transparent;
-            border-top: 1px solid transparent;
-            border-bottom: 1px solid transparent;
+            text-decoration: none; color: var(--text-main); background: var(--submenu-bg);
+            padding: 14px 18px; border-radius: 12px; font-size: 0.95em; font-weight: 500;
+            transition: all 0.3s ease; display: flex; justify-content: space-between; align-items: center;
+            border-left: 3px solid transparent; border-top: 1px solid transparent; border-bottom: 1px solid transparent;
         }
-
-        .submenu a:hover {
-            background: var(--submenu-hover);
-            font-weight: 800;
-            transform: scale(1.03) translateX(5px);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
-        .zamak .submenu a:hover {
-            border-left-color: #9b59b6;
-            border-top: 1px solid rgba(155, 89, 182, 0.2);
-            border-bottom: 1px solid rgba(155, 89, 182, 0.2);
-        }
-        .znak .submenu a:hover {
-            border-left-color: #e74c3c;
-            border-top: 1px solid rgba(231, 76, 60, 0.2);
-            border-bottom: 1px solid rgba(231, 76, 60, 0.2);
-        }
-
+        .submenu a:hover { background: var(--submenu-hover); font-weight: 800; transform: scale(1.03) translateX(5px); backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .zamak .submenu a:hover { border-left-color: #9b59b6; border-top: 1px solid rgba(155, 89, 182, 0.2); border-bottom: 1px solid rgba(155, 89, 182, 0.2); }
+        .znak .submenu a:hover { border-left-color: #e74c3c; border-top: 1px solid rgba(231, 76, 60, 0.2); border-bottom: 1px solid rgba(231, 76, 60, 0.2); }
         .submenu .icon { font-size: 1.2em; transition: transform 0.3s; }
         .submenu a:hover .icon { transform: scale(1.2) rotate(5deg); }
-
-        .hint {
-            text-align: center;
-            font-size: 0.85em;
-            color: var(--text-muted);
-            margin-top: 10px;
-            transition: opacity 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-        }
+        .hint { text-align: center; font-size: 0.85em; color: var(--text-muted); margin-top: 10px; transition: opacity 0.3s; text-transform: uppercase; letter-spacing: 1.5px; }
         .menu-card:hover .hint, .menu-card:focus-within .hint { opacity: 0; }
-
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
         @media (max-width: 768px) {
             h1 { font-size: 2.2em; }
             .menu-card { width: 100%; max-width: 400px; }
@@ -261,81 +101,42 @@
     </style>
 </head>
 <body>
-
-    <!-- Холст для анимированного фона -->
     <canvas id="particle-canvas"></canvas>
-
     <div class="header">
         <button class="btn-control" onclick="toggleTheme()" id="theme-btn">🌙 Тэма</button>
         <button class="btn-control" onclick="toggleMainLanguage()">RU / BY</button>
     </div>
-
     <h1 id="main-title" data-be="Беларуская літаратура" data-ru="Белорусская литература">Беларуская літаратура</h1>
     <p class="subtitle" id="main-subtitle" data-be="Абери твор для вывучэння" data-ru="Выбери произведение для изучения">Абери твор для вывучэння</p>
-    
     <div class="menu-container">
-        
-        <!-- ЗАМАК АЛЬШАНСКІ -->
         <div class="menu-card zamak" tabindex="0">
             <h2 data-be="Замак Альшанскі" data-ru="Замок Ольшанский">Замак Альшанскі</h2>
             <p class="desc" data-be="Твор Уладзіміра Караткевіча" data-ru="Произведение Владимира Короткевича">Твор Уладзіміра Караткевіча</p>
-            
             <div class="hint" data-be="Навядзі, каб адкрыць" data-ru="Наведи, чтобы открыть">Навядзі, каб адкрыць</div>
-            
             <div class="submenu">
-                <a href="zamak-personazhy.html" class="link-item">
-                    <span data-be="Персанажы" data-ru="Персонажи">Персанажы</span>
-                    <span class="icon">👥</span>
-                </a>
-                <a href="zamak-fakty.html" class="link-item">
-                    <span data-be="Факты пра пісьменніка і твор" data-ru="Факты о писателе и произведении">Факты пра пісьменніка і твор</span>
-                    <span class="icon">📖</span>
-                </a>
-                <a href="zamak-kratka.html" class="link-item">
-                    <span data-be="Кароткі змест + Відэа" data-ru="Краткое содержание + Видео">Кароткі змест + Відэа</span>
-                    <span class="icon">🎬</span>
-                </a>
-                <a href="zamak-test.html" class="link-item">
-                    <span data-be="Тэст (15 пытанняў)" data-ru="Тест (15 вопросов)">Тэст (15 пытанняў)</span>
-                    <span class="icon">🧠</span>
-                </a>
+                <a href="zamak-personazhy.html" class="link-item"><span data-be="Персанажы" data-ru="Персонажи">Персанажы</span><span class="icon">👥</span></a>
+                <a href="zamak-fakty.html" class="link-item"><span data-be="Факты пра пісьменніка і твор" data-ru="Факты о писателе и произведении">Факты пра пісьменніка і твор</span><span class="icon">📖</span></a>
+                <a href="zamak-kratka.html" class="link-item"><span data-be="Кароткі змест + Відэа" data-ru="Краткое содержание + Видео">Кароткі змест + Відэа</span><span class="icon">🎬</span></a>
+                <a href="zamak-test.html" class="link-item"><span data-be="Тэст (15 пытанняў)" data-ru="Тест (15 вопросов)">Тэст (15 пытанняў)</span><span class="icon">🧠</span></a>
             </div>
         </div>
-
-        <!-- ЗНАК БЯДЫ -->
         <div class="menu-card znak" tabindex="0">
             <h2 data-be="Знак Бяды" data-ru="Знак Беды">Знак Бяды</h2>
             <p class="desc" data-be="Твор Васіля Быкава" data-ru="Произведение Василя Быкова">Твор Васіля Быкава</p>
-            
             <div class="hint" data-be="Навядзі, каб адкрыць" data-ru="Наведи, чтобы открыть">Навядзі, каб адкрыць</div>
-            
             <div class="submenu">
-                <a href="znak-personazhy.html" class="link-item">
-                    <span data-be="Персанажы" data-ru="Персонажи">Персанажы</span>
-                    <span class="icon">👥</span>
-                </a>
-                <a href="znak-fakty.html" class="link-item">
-                    <span data-be="Факты пра пісьменніка і твор" data-ru="Факты о писателе и произведении">Факты пра пісьменніка і твор</span>
-                    <span class="icon">📖</span>
-                </a>
-                <a href="znak-kratka.html" class="link-item">
-                    <span data-be="Кароткі змест + Відэа" data-ru="Краткое содержание + Видео">Кароткі змест + Відэа</span>
-                    <span class="icon">🎬</span>
-                </a>
-                <a href="znak-test.html" class="link-item">
-                    <span data-be="Тэст (15 пытанняў)" data-ru="Тест (15 вопросов)">Тэст (15 пытанняў)</span>
-                    <span class="icon">🧠</span>
-                </a>
+                <a href="znak-personazhy.html" class="link-item"><span data-be="Персанажы" data-ru="Персонажи">Персанажы</span><span class="icon">👥</span></a>
+                <a href="znak-fakty.html" class="link-item"><span data-be="Факты пра пісьменніка і твор" data-ru="Факты о писателе и произведении">Факты пра пісьменніка і твор</span><span class="icon">📖</span></a>
+                <a href="znak-kratka.html" class="link-item"><span data-be="Кароткі змест + Відэа" data-ru="Краткое содержание + Видео">Кароткі змест + Відэа</span><span class="icon">🎬</span></a>
+                <a href="znak-test.html" class="link-item"><span data-be="Тэст (15 пытанняў)" data-ru="Тест (15 вопросов)">Тэст (15 пытанняў)</span><span class="icon">🧠</span></a>
             </div>
         </div>
-
     </div>
-
     <script>
-        // --- ЛОГИКА ЯЗЫКА ---
         let currentLang = localStorage.getItem('siteLang') || 'be';
         function updateMainText() {
             document.querySelectorAll('[data-be]').forEach(el => { el.innerHTML = el.getAttribute(`data-${currentLang}`); });
+            // Обновляем ссылки, добавляя параметр ?lang=
             document.querySelectorAll('.link-item').forEach(link => {
                 let baseUrl = link.getAttribute('href').split('?')[0];
                 link.setAttribute('href', `${baseUrl}?lang=${currentLang}`);
@@ -345,9 +146,8 @@
             currentLang = currentLang === 'be' ? 'ru' : 'be';
             localStorage.setItem('siteLang', currentLang);
             updateMainText();
+            applyTheme();
         }
-
-        // --- ЛОГИКА ТЕМЫ ---
         let currentTheme = localStorage.getItem('siteTheme') || 'dark';
         const themeBtn = document.getElementById('theme-btn');
         function applyTheme() {
@@ -364,8 +164,6 @@
             localStorage.setItem('siteTheme', currentTheme);
             applyTheme();
         }
-
-        // --- МОБИЛЬНАЯ АДАПТАЦИЯ ---
         function setupMobileClick() {
             if (window.innerWidth <= 768) {
                 document.querySelectorAll('.menu-card').forEach(card => {
@@ -375,62 +173,52 @@
                 });
             }
         }
-
-        // --- АНИМИРОВАННЫЙ ФОН (ЧАСТИЦЫ) ---
+        // ЧАСТИЦЫ
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
         class Particle {
             constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 1;
-                this.speedX = Math.random() * 1 - 0.5;
-                this.speedY = Math.random() * 1 - 0.5;
-                this.opacity = Math.random() * 0.5 + 0.1;
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1; this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5; this.opacity = Math.random() * 0.5 + 0.1;
             }
             update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x > canvas.width) this.x = 0;
-                if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0;
-                if (this.y < 0) this.y = canvas.height;
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
             }
             draw() {
-                // Цвет зависит от темы
-                ctx.fillStyle = document.body.classList.contains('light-theme') 
-                    ? `rgba(155, 89, 182, ${this.opacity})` // Фиолетовый для светлой
-                    : `rgba(192, 132, 252, ${this.opacity})`; // Неоновый для темной
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.fillStyle = document.body.classList.contains('light-theme') ? `rgba(155, 89, 182, ${this.opacity})` : `rgba(192, 132, 252, ${this.opacity})`;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
             }
         }
-
         function initParticles() {
             particles = [];
-            const particleCount = Math.floor((canvas.width * canvas.height) / 15000); // Количество зависит от размера экрана
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
+            const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
         }
-
         function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(animateParticles);
         }
-
-        // Запуск
+        // ЛОГИКА ПЕРЕХОДА
+        document.addEventListener('DOMContentLoaded', () => {
+            const links = document.querySelectorAll('a'); 
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    let href = this.getAttribute('href');
+                    if (href && !href.startsWith('#') && !href.startsWith('javascript')) {
+                        e.preventDefault();
+                        // Передаем целевой URL в страницу загрузки
+                        window.location.href = `loading.html?to=${encodeURIComponent(href)}`;
+                    }
+                });
+            });
+        });
         window.onload = function() {
             updateMainText();
             applyTheme();
@@ -438,13 +226,6 @@
             initParticles();
             animateParticles();
         };
-        
-        // Обновляем кнопку темы при смене языка
-        const originalToggleLang = toggleMainLanguage;
-        toggleMainLanguage = function() {
-            originalToggleLang();
-            applyTheme(); 
-        }
     </script>
 </body>
 </html>
