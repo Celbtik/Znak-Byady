@@ -17,10 +17,8 @@
             margin: 0; padding: 0;
             background-color: var(--bg-base);
             color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
             height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             transition: background-color 0.5s, color 0.5s;
@@ -34,38 +32,41 @@
             box-shadow: 0 0 30px #f1c40f;
             margin-bottom: 30px;
         }
-        .loader-text {
-            font-size: 2em;
-            letter-spacing: 3px;
-            animation: pulseText 1.5s infinite alternate;
-        }
+        .loader-text { font-size: 2em; letter-spacing: 3px; animation: pulseText 1.5s infinite alternate; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
         @keyframes pulseText { from { opacity: 0.5; } to { opacity: 1; text-shadow: 0 0 15px #f1c40f; } }
     </style>
 </head>
 <body>
     <div class="loader-ring"></div>
-    <div class="loader-text">Загрузка...</div>
+    <div class="loader-text" id="loader-text">Загрузка...</div>
 
     <script>
-        // Применяем тему, если она была сохранена
+        // 1. Применяем тему
         if (localStorage.getItem('siteTheme') === 'light') {
             document.body.classList.add('light-theme');
         }
+        
+        // 2. Переводим текст загрузки
+        const currentLang = localStorage.getItem('siteLang') || 'be';
+        if (currentLang === 'ru') {
+            document.getElementById('loader-text').innerText = 'Загрузка...';
+        } else {
+            document.getElementById('loader-text').innerText = 'Загрузка...';
+        }
 
-        // Логика редиректа
+        // 3. Логика редиректа
         window.onload = function() {
-            // Получаем из адресной строки, куда нам нужно перейти (параметр ?to=...)
             const urlParams = new URLSearchParams(window.location.search);
             const targetPage = urlParams.get('to');
 
             if (targetPage) {
-                // Ждем 1.2 секунды (чтобы пользователь насладился анимацией) и переходим
                 setTimeout(() => {
-                    window.location.href = targetPage;
+                    // Принудительно добавляем язык в URL, чтобы следующая страница его поняла
+                    const separator = targetPage.includes('?') ? '&' : '?';
+                    window.location.href = targetPage + separator + 'lang=' + currentLang;
                 }, 1200);
             } else {
-                // Если параметра нет, кидаем на главную
                 setTimeout(() => { window.location.href = 'index.html'; }, 1200);
             }
         };
