@@ -5,262 +5,264 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Кароткі змест і відэа: Замак Альшанскі</title>
     <style>
-        /* --- ПЕРЕМЕННЫЕ ДЛЯ ТЕМ --- */
         :root {
-            --bg-base: #0f171e;
-            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15), transparent 50%),
-                           radial-gradient(circle at 85% 30%, rgba(15, 118, 110, 0.15), transparent 50%);
-            --card-bg: rgba(30, 41, 59, 0.6);
-            --card-border: rgba(255, 255, 255, 0.1);
-            --text-main: #ecf0f1;
+            --bg-base: #0d1219;
+            --bg-gradient: radial-gradient(circle at 15% 20%, rgba(155, 89, 182, 0.22), transparent 50%),
+                           radial-gradient(circle at 85% 80%, rgba(76, 29, 149, 0.25), transparent 55%);
+            --card-bg: rgba(24, 32, 48, 0.58);
+            --card-border: rgba(155, 89, 182, 0.35);
+            --text-main: #f1f5f9;
             --text-muted: #94a3b8;
-            --glass-blur: blur(16px);
             --accent: #9b59b6;
-            --accent-light: #c084fc;
+            --accent-glow: rgba(155, 89, 182, 0.5);
+            --gold: #f1c40f;
+            --glass-blur: blur(18px);
         }
 
         body.light-theme {
             --bg-base: #e2e8f0;
-            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(167, 139, 250, 0.2), transparent 50%),
-                           radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.2), transparent 50%);
-            --card-bg: rgba(255, 255, 255, 0.6);
-            --card-border: rgba(255, 255, 255, 0.6);
+            --bg-gradient: radial-gradient(circle at 15% 20%, rgba(167, 139, 250, 0.3), transparent 50%),
+                           radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.25), transparent 55%);
+            --card-bg: rgba(255, 255, 255, 0.76);
+            --card-border: rgba(155, 89, 182, 0.4);
             --text-main: #0f172a;
             --text-muted: #475569;
+            --accent: #7e22ce;
+            --accent-glow: rgba(126, 34, 206, 0.3);
+            --gold: #b45309;
         }
 
-        /* --- БАЗОВЫЕ СТИЛИ --- */
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-base);
             background-image: var(--bg-gradient);
             background-attachment: fixed;
             color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             min-height: 100vh;
-            padding: 20px;
-            padding-top: 90px;
-            transition: background-color 0.5s, color 0.5s;
-            scroll-behavior: smooth; /* Плавная прокрутка */
-        }
-
-        /* --- ШАПКА --- */
-        .header {
-            width: 100%;
-            max-width: 1100px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 0 20px;
-            z-index: 10;
-        }
-        .nav-buttons { display: flex; gap: 15px; }
-        .btn-control {
-            padding: 10px 20px;
-            background: var(--card-bg);
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 0.95em;
-            cursor: pointer;
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-        .btn-control:hover {
-            transform: scale(1.05);
-            background: rgba(255,255,255,0.1);
-        }
-
-        h1 {
-            color: var(--accent);
-            font-size: 2.8em;
-            margin-bottom: 10px;
-            text-align: center;
-            text-shadow: 0 0 25px rgba(155, 89, 182, 0.3);
-        }
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 1.1em;
-            margin-bottom: 40px;
-            text-align: center;
-        }
-
-        /* --- КНОПКА-ГИД --- */
-        .guide-btn {
-            display: inline-block;
-            background: linear-gradient(45deg, var(--accent), var(--accent-light));
-            color: #fff;
-            padding: 15px 30px;
-            border-radius: 30px;
-            font-size: 1.1em;
-            font-weight: bold;
-            text-decoration: none;
-            margin-bottom: 40px;
-            box-shadow: 0 5px 20px rgba(155, 89, 182, 0.4);
-            transition: all 0.3s ease;
-            animation: pulse 2s infinite;
-        }
-        .guide-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 30px rgba(155, 89, 182, 0.6);
-        }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(155, 89, 182, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(155, 89, 182, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(155, 89, 182, 0); }
-        }
-
-        /* --- ОСНОВНОЙ КОНТЕНТ --- */
-        .content-wrapper {
-            width: 100%;
-            max-width: 900px;
             display: flex;
             flex-direction: column;
-            gap: 40px;
+            align-items: center;
+            padding: 90px 20px 60px;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            animation: pageFadeIn 0.6s ease-out forwards;
         }
 
-        /* Видео контейнер */
-        .video-section {
-            background: var(--card-bg);
-            border-radius: 24px;
-            border: 1px solid var(--card-border);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            padding: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            transition: box-shadow 0.4s ease;
-        }
-        .video-section:hover {
-            box-shadow: 0 15px 50px rgba(155, 89, 182, 0.2);
-        }
-        .video-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%; /* 16:9 */
-            border-radius: 15px;
-            overflow: hidden;
-            background: #000;
-        }
-        .video-container iframe {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            border: none;
-        }
-        .video-caption {
-            margin-top: 15px;
-            font-size: 0.95em;
-            color: var(--text-muted);
-            text-align: center;
-            font-weight: 600;
+        @keyframes pageFadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        #particle-canvas {
+            position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
         }
 
-        /* Текстовый блок */
-        .text-section {
-            background: var(--card-bg);
-            border-radius: 24px;
-            border: 1px solid var(--card-border);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            padding: 40px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            line-height: 1.7;
-        }
-        .text-section h2 {
-            color: var(--accent-light);
-            font-size: 1.6em;
-            margin-bottom: 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 10px;
-        }
-        .text-section p {
-            margin-bottom: 20px;
-            font-size: 1.05em;
-        }
-        .text-section strong {
-            color: var(--text-main);
-            font-weight: 800;
+        .top-bar {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 16px 24px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 50; pointer-events: none;
         }
 
-        /* --- МОБИЛЬНАЯ АДАПТАЦИЯ --- */
-        @media (max-width: 768px) {
-            h1 { font-size: 2.2em; }
-            .text-section { padding: 25px; }
+        .top-bar-group { display: flex; gap: 12px; pointer-events: auto; }
+
+        .btn-nav {
+            text-decoration: none; padding: 10px 18px; background: var(--card-bg); color: var(--text-main);
+            border: 1px solid var(--card-border); border-radius: 30px; font-weight: 700; font-size: 0.9rem;
+            cursor: pointer; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+            transition: all 0.25s ease; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+
+        .btn-nav:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 20px var(--accent-glow); }
+
+        .page-header { text-align: center; max-width: 820px; margin-bottom: 30px; animation: fadeInDown 0.7s ease-out; }
+        .page-header h1 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--gold); text-shadow: 0 0 25px rgba(241, 196, 15, 0.25); margin-bottom: 8px; }
+        .page-header .subtitle { color: var(--text-muted); font-size: 1.15rem; margin-bottom: 20px; }
+
+        .btn-jump {
+            display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+            padding: 12px 24px; background: linear-gradient(135deg, #9b59b6, #6d28d9); color: #fff;
+            border-radius: 30px; font-weight: 700; font-size: 0.95rem; box-shadow: 0 8px 25px var(--accent-glow);
+            transition: all 0.25s ease;
+        }
+        .btn-jump:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 30px var(--accent-glow); }
+
+        /* Тот самый main, который чинит верстку */
+        main.content-wrapper {
+            width: 100%; max-width: 880px; display: flex; flex-direction: column; gap: 28px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .glass-section {
+            background: var(--card-bg); border: 1px solid var(--card-border); border-top: 4px solid var(--accent);
+            border-radius: 24px; padding: 32px; backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 25px rgba(155, 89, 182, 0.12);
+        }
+
+        .glass-section h2 { color: var(--gold); font-size: 1.55rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+        .glass-section p { line-height: 1.7; font-size: 1.06rem; margin-bottom: 14px; }
+        .glass-section p:last-child { margin-bottom: 0; }
+
+        .timeline {
+            display: flex; flex-direction: column; gap: 18px; margin-top: 20px;
+            position: relative; padding-left: 24px; border-left: 2px solid rgba(155, 89, 182, 0.45);
+        }
+
+        .timeline-item {
+            position: relative; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px; padding: 18px 20px; transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        body.light-theme .timeline-item { background: rgba(15, 23, 42, 0.03); border-color: rgba(15, 23, 42, 0.1); }
+        .timeline-item:hover { transform: translateX(6px); border-color: var(--accent); }
+
+        .timeline-item::before {
+            content: ''; position: absolute; left: -31px; top: 22px; width: 12px; height: 12px;
+            border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold);
+        }
+
+        .timeline-era { display: inline-block; font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 6px; }
+        .timeline-item h3 { font-size: 1.18rem; margin-bottom: 8px; color: var(--text-main); }
+
+        .symbols-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 12px; }
+
+        .symbol-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px; padding: 18px; transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        body.light-theme .symbol-card { background: rgba(15, 23, 42, 0.03); border-color: rgba(15, 23, 42, 0.1); }
+        .symbol-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(155, 89, 182, 0.2); border-color: var(--accent); }
+        .symbol-icon { font-size: 1.8rem; margin-bottom: 8px; }
+        .symbol-card h4 { color: var(--gold); margin-bottom: 6px; font-size: 1.05rem; }
+        .symbol-card p { font-size: 0.94rem; line-height: 1.5; color: var(--text-muted); }
+
+        .video-wrapper {
+            position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 16px;
+            overflow: hidden; border: 1px solid var(--card-border); box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45); background: #05070a;
+        }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        .cta-box { text-align: center; padding: 28px; background: linear-gradient(135deg, rgba(155, 89, 182, 0.18), rgba(241, 196, 15, 0.1)); border: 1px solid var(--card-border); border-radius: 24px; }
+        .cta-box h3 { font-size: 1.4rem; margin-bottom: 10px; color: var(--gold); }
+        .cta-box p { color: var(--text-muted); margin-bottom: 18px; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            body { padding-top: 80px; }
+            .glass-section { padding: 22px 18px; }
+            .timeline { padding-left: 18px; }
+            .timeline-item::before { left: -25px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <a href="index.html" class="btn-control">🏠 На галоўную</a>
-        <div class="nav-buttons">
-            <button class="btn-control" onclick="toggleTheme()">🌙 Тэма</button>
-            <button class="btn-control" onclick="toggleLang()">RU / BY</button>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="top-bar">
+        <a href="index.html" class="btn-nav" data-be="🏠 На галоўную" data-ru="🏠 На главную">🏠 На галоўную</a>
+        <div class="top-bar-group">
+            <button class="btn-nav" onclick="toggleTheme()" data-be="🌙 Тэма" data-ru="🌙 Тема">🌙 Тэма</button>
+            <button class="btn-nav" onclick="toggleLang()">RU / BY</button>
         </div>
     </div>
 
-    <h1 id="page-title" data-be="Кароткі змест" data-ru="Краткое содержание">Кароткі змест</h1>
-    <p class="subtitle" data-be="Замак Альшанскі" data-ru="Замок Ольшанский">Замак Альшанскі</p>
+    <header class="page-header">
+        <h1 id="page-title" data-be="Кароткі змест" data-ru="Краткое содержание">Кароткі змест</h1>
+        <p class="subtitle" data-be="Чорны замак Альшанскі · Уладзімір Караткевіч" data-ru="Чёрный замок Ольшанский · Владимир Короткевич">Чорны замак Альшанскі · Уладзімір Караткевіч</p>
+        <a href="#full-movie" class="btn-jump" data-be="🎬 Глядзець поўны фільм (перайсці ўніз) 👇" data-ru="🎬 Смотреть полный фильм (перейти вниз) 👇">🎬 Глядзець поўны фільм (перайсці ўніз) 👇</a>
+    </header>
 
-    <!-- Кнопка-Гид -->
-    <a href="#full-movie" class="guide-btn" data-be="🎬 Глядзець поўны фільм (перайсці ўніз) 👇" data-ru="🎬 Смотреть полный фильм (перейти вниз) 👇">
-        🎬 Глядзець поўны фільм (перайсці ўніз) 👇
-    </a>
-
-    <div class="content-wrapper">
+    <!-- Тот самый MAIN, который исправляет растягивание -->
+    <main class="content-wrapper">
         
-        <!-- Первое видео (Разбор) -->
-        <div class="video-section">
-            <div class="video-container">
-                <!-- ?rel=0 убирает рекомендации в конце -->
+        <!-- Видео-разбор -->
+        <section class="glass-section">
+            <h2 data-be="🎥 Відэа-разбор сюжэта" data-ru="🎥 Видео-разбор сюжета">🎥 Відэа-разбор сюжэта</h2>
+            <div class="video-wrapper">
                 <iframe src="https://www.youtube.com/embed/XJ7t3NHDEh4?rel=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="video-caption" data-be="Відэа-разбор сюжэта" data-ru="Видео-разбор сюжета">Відэа-разбор сюжэта</div>
-        </div>
+        </section>
 
         <!-- Текст с кратким содержанием -->
-        <div class="text-section">
-            <h2 data-be="Пра што гэты раман?" data-ru="О чем этот роман?">Пра што гэты раман?</h2>
-            
-            <p data-be="Падзеі рамана <strong>«Чорны замак Альшанскі»</strong> цесна пераплецены паміж сабой у трох часавых пластах: далёкае мінулае, гады вайны і сучаснасць." data-ru="События романа <strong>«Черный замок Ольшанский»</strong> тесно переплетены между собой в трех временных пластах: далекое прошлое, годы войны и современность.">
-                Падзеі рамана <strong>«Чорны замак Альшанскі»</strong> цесна пераплецены паміж сабой у трох часавых пластах: далёкае мінулае, гады вайны і сучаснасць.
+        <section class="glass-section">
+            <h2 data-be="📖 Пра што гэты раман?" data-ru="📖 О чём этот роман?">📖 Пра што гэты раман?</h2>
+            <p data-be="Падзеі рамана «Чорны замак Альшанскі» охопліваюць тры часавыя пласты: XVII стагоддзе, гады Вялікай Айчыннай вайны і сучаснасць." data-ru="События романа «Чёрный замок Ольшанский» охватывают три временных пласта: XVII век, годы Великой Отечественной войны и современность.">
+                Падзеі рамана «Чорны замак Альшанскі» охопліваюць тры часавыя пласты: XVII стагоддзе, гады Вялікай Айчыннай вайны і сучаснасць.
             </p>
 
-            <p data-be="<strong>Старая таямніца.</strong> У XVII стагоддзі князь Альшанскі выкраў казну і каштоўнасці паўстанцаў, але раптоўна памёр. Перад смерцю ён пакінуў зашыфраваны манускрыпт, у якім было паказана, дзе схаваныя скарбы." data-ru="<strong>Старая тайна.</strong> В XVII веке князь Ольшанский украл казну и драгоценности повстанцев, но внезапно умер. Перед смертью он оставил зашифрованный манускрипт, в котором было указано, где спрятаны сокровища.">
-                <strong>Старая таямніца.</strong> У XVII стагоддзі князь Альшанскі выкраў казну і каштоўнасці паўстанцаў, але раптоўна памёр. Перад смерцю ён пакінуў зашыфраваны манускрыпт, у якім было паказана, дзе схаваныя скарбы.
-            </p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-era" data-be="XVII стагоддзе · Старая таямніца" data-ru="XVII век · Старая тайна">XVII стагоддзе · Старая таямніца</span>
+                    <h3 data-be="Выкрадзены скарб і праклён князя" data-ru="Похищенная казна и проклятие князя">Выкрадзены скарб і праклён князя</h3>
+                    <p data-be="Князь Вітаўт Альшанскі забіў каханых у падзямеллі і схаваў казну паўстанцаў. Валюжыніч зашыфраваў каардынаты скарбу на старонках Евангелля." data-ru="Князь Витовт Ольшанский убил возлюбленных в подземелье и спрятал казну повстанцев. Валюжинич зашифровал координаты клада на страницах Евангелия.">
+                        Князь Вітаўт Альшанскі забіў каханых у падзямеллі і схаваў казну паўстанцаў. Валюжыніч зашыфраваў каардынаты скарбу на старонках Евангелля.
+                    </p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-era" data-be="1941–1944 гг. · След вайны" data-ru="1941–1944 гг. · След войны">1941–1944 гг. · След вайны</span>
+                    <h3 data-be="Здрада, якая чакае расплаты" data-ru="Предательство, ждущее расплаты">Здрада, якая чакае расплаты</h3>
+                    <p data-be="Паліцаі на чале з Пташынскім падчас вайны выдавалі партызан і рабавалі музеі, а пасля хаваюцца пад маскамі паважаных людзей." data-ru="Полицаи во главе с Пташинским во время войны выдавали партизан и грабили музеи, а затем скрываются под масками уважаемых людей.">
+                        Паліцаі на чале з Пташынскім падчас вайны выдавалі партызан і рабавалі музеі, а пасля хаваюцца пад маскамі паважаных людзей.
+                    </p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-era" data-be="Сучаснасць · Расследаванне" data-ru="Современность · Расследование">Сучаснасць · Расследаванне</span>
+                    <h3 data-be="Таямніца рукапісу і развязка" data-ru="Тайна рукописи и развязка">Таямніца рукапісу і развязка</h3>
+                    <p data-be="Палеограф Антон Косміч атрымлівае Евангелле ад Стаха Гардзевіча, расшыфроўвае яго з Мар’янай, выкрывае забойцу Пташынскага і вяртае скарб." data-ru="Палеограф Антон Космич получает Евангелие от Стаха Гордевича, расшифровывает его с Марьяной, разоблачает убийцу Пташинского и возвращает сокровища.">
+                        Палеограф Антон Косміч атрымлівае Евангелле ад Стаха Гардзевіча, расшыфроўвае яго з Мар’янай, выкрывае забойцу Пташынскага і вяртае скарб.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-            <p data-be="<strong>Сучаснае расследаванне.</strong> Праз стагоддзі гэты манускрыпт выпадкова трапляе ў рукі палеографа і пісьменніка <strong>Антона Косміча</strong>. Ён пачынае расшыфроўваць тэкст і разумее, што скарбы Альшанскіх шукаюць не толькі ён, але і небяспечныя злачынцы, якія не спыняцца ні перад чым." data-ru="<strong>Современное расследование.</strong> Спустя века этот манускрипт случайно попадает в руки палеографа и писателя <strong>Антона Космича</strong>. Он начинает расшифровывать текст и понимает, что сокровища Ольшанских ищет не только он, но и опасные преступники, которые не остановятся ни перед чем.">
-                <strong>Сучаснае расследаванне.</strong> Праз стагоддзі гэты манускрыпт выпадкова трапляе ў рукі палеографа і пісьменніка <strong>Антона Косміча</strong>. Ён пачынае расшыфроўваць тэкст і разумее, што скарбы Альшанскіх шукаюць не толькі ён, але і небяспечныя злачынцы, якія не спыняцца ні перад чым.
-            </p>
+        <!-- Символы -->
+        <section class="glass-section">
+            <h2 data-be="🗝️ Галоўныя вобразы і сімвалы" data-ru="🗝️ Главные образы и символы">🗝️ Галоўныя вобразы і сімвалы</h2>
+            <div class="symbols-grid">
+                <div class="symbol-card">
+                    <div class="symbol-icon">🏰</div>
+                    <h4 data-be="Чорны замак" data-ru="Чёрный замок">Чорны замак</h4>
+                    <p data-be="Сімвал змрочнага мінулага і невыкрытых злачынстваў." data-ru="Символ мрачного прошлого и нераскрытых преступлений.">Сімвал змрочнага мінулага і невыкрытых злачынстваў.</p>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-icon">📜</div>
+                    <h4 data-be="Евангелле з шыфрам" data-ru="Евангелие с шифром">Евангелле з шыфрам</h4>
+                    <p data-be="Голас праўды, які злучае стагоддзі." data-ru="Голос правды, связывающий столетия.">Голас праўды, які злучае стагоддзі.</p>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-icon">👻</div>
+                    <h4 data-be="Чорная Дама і Манах" data-ru="Чёрная Дама и Монах">Чорная Дама і Манах</h4>
+                    <p data-be="Старая легенда, якую злосны карыстаюцца дзеля запалохвання." data-ru="Древняя легенда, которую злоумышленники используют для запугивания.">Старая легенда, якую злосны карыстаюцца дзеля запалохвання.</p>
+                </div>
+            </div>
+        </section>
 
-            <p data-be="Каб дабрацца да праўды, Космічу дапамагаюць яго сябры: супрацоўнік органаў бяспекі Адам Хілінскі і забіты калекцыянер Мар'ян Пташынскі, чыя смерць і становіцца адпраўной кропкай для ўсіх жудасных падзей." data-ru="Чтобы добраться до правды, Космичу помогают его друзья: сотрудник органов безопасности Адам Хилинский и убитый коллекционер Марьян Пташинский, чья смерть и становится отправной точкой для всех жутких событий.">
-                Каб дабрабрацца да праўды, Космічу дапамагаюць яго сябры: супрацоўнік органаў бяспекі Адам Хілінскі і забіты калекцыянер Мар'ян Пташынскі, чыя смерць і становіцца адпраўной кропкай для ўсіх жудасных падзей.
-            </p>
-        </div>
-
-        <!-- Второе видео (Полный фильм) -->
-        <div class="video-section" id="full-movie">
-            <div class="video-container">
+        <!-- Полный фильм -->
+        <section class="glass-section" id="full-movie">
+            <h2 data-be="🎬 Поўны фільм «Чорны замак Альшанскі» (1983)" data-ru="🎬 Полный фильм «Чёрный замок Ольшанский» (1983)">🎬 Поўны фільм «Чорны замак Альшанскі» (1983)</h2>
+            <div class="video-wrapper">
                 <iframe src="https://www.youtube.com/embed/G5uvCfmvnI0?rel=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="video-caption" data-be="Поўны фільм «Чорны замак Альшанскі» (1983)" data-ru="Полный фильм «Черный замок Ольшанский» (1983)">Поўны фільм «Чорны замак Альшанскі» (1983)</div>
-        </div>
+        </section>
 
-    </div>
+        <!-- Блок перехода к тесту -->
+        <section class="cta-box">
+            <h3 data-be="Гатовы праверыць свае веды?" data-ru="Готов проверить свои знания?">Гатовы праверыць свае веды?</h3>
+            <p data-be="Прайдзі інтэрактыўны тэст з 20 пытанняў паводле рамана Уладзіміра Караткевіча!" data-ru="Пройди интерактивный тест из 20 вопросов по роману Владимира Короткевича!">Прайдзі інтэрактыўны тэст з 20 пытанняў паводле рамана Уладзіміра Караткевіча!</p>
+            <a href="zamak-test.html" class="btn-jump" data-be="🧠 Перайсці да тэсту (20 пытанняў)" data-ru="🧠 Перейти к тесту (20 вопросов)">🧠 Перайсці да тэсту (20 пытанняў)</a>
+        </section>
+
+    </main>
 
     <script>
-        // --- ТЕМА ---
+        // --- ТЕМА И ЯЗЫК ---
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentLang = urlParams.get('lang') || localStorage.getItem('siteLang') || 'be';
+        localStorage.setItem('siteLang', currentLang);
+
         let currentTheme = localStorage.getItem('siteTheme') || 'dark';
         function applyTheme() {
             if (currentTheme === 'light') document.body.classList.add('light-theme');
@@ -272,8 +274,6 @@
             applyTheme();
         }
 
-        // --- ЯЗЫК ---
-        let currentLang = localStorage.getItem('siteLang') || 'be';
         function applyLang() {
             document.querySelectorAll('[data-be]').forEach(el => {
                 el.innerHTML = el.getAttribute(`data-${currentLang}`);
@@ -285,7 +285,45 @@
             applyLang();
         }
 
-        // Инициализация
+        // --- ЧАСТИЦЫ ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = -(Math.random() * 0.5 + 0.15);
+                this.alpha = Math.random() * 0.6 + 0.2;
+                this.isGold = Math.random() > 0.7;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < -10) { this.y = canvas.height + 10; this.x = Math.random() * canvas.width; }
+            }
+            draw() {
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.isGold ? `rgba(241, 196, 15, ${this.alpha})` : `rgba(155, 89, 182, ${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) particles.push(new Particle());
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Запуск
         window.onload = function() {
             applyTheme();
             applyLang();
