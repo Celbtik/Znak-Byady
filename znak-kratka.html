@@ -86,7 +86,15 @@
         }
         .btn-jump:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 30px var(--accent-glow); }
 
-        main.content-wrapper { width: 100%; max-width: 880px; display: flex; flex-direction: column; gap: 28px; animation: fadeInUp 0.8s ease-out; }
+        /* ГЛАВНЫЙ ФИКС: контейнер с ограничением ширины */
+        main.content-wrapper {
+            width: 100%;
+            max-width: 880px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            animation: fadeInUp 0.8s ease-out;
+        }
 
         .glass-section {
             background: var(--card-bg); border: 1px solid var(--card-border); border-top: 4px solid var(--accent);
@@ -98,6 +106,7 @@
         .glass-section p { line-height: 1.7; font-size: 1.06rem; margin-bottom: 14px; }
         .glass-section p:last-child { margin-bottom: 0; }
 
+        /* Стили для видео */
         .video-wrapper {
             position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 16px;
             overflow: hidden; border: 1px solid var(--card-border); box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45); background: #05070a;
@@ -176,9 +185,10 @@
         <a href="#full-movie" class="btn-jump" data-be="🎬 Глядзець поўны фільм (перайсці ўніз) 👇" data-ru="🎬 Смотреть полный фильм (перейти вниз) 👇">🎬 Глядзець поўны фільм (перайсці ўніз) 👇</a>
     </header>
 
+    <!-- ГЛАВНЫЙ ФИКС: Открываем main -->
     <main class="content-wrapper">
         
-        <!-- Видео-разбор (В САМОМ ВЕРХУ) -->
+        <!-- Видео-разбор (С ПРАВИЛЬНОЙ ССЫЛКОЙ) -->
         <section class="glass-section">
             <h2 data-be="🎥 Відэа-разбор: маральны выбар і чаго чакаць ад сваіх" data-ru="🎥 Видео-разбор: нравственный выбор и чего ждать от своих">🎥 Відэа-разбор: маральны выбар і чаго чакаць ад сваіх</h2>
             <div class="video-wrapper">
@@ -259,7 +269,7 @@
             <a href="znak-test.html" class="btn-jump" data-be="🧠 Перайсці да тэсту (20 пытанняў)" data-ru="🧠 Перейти к тесту (20 вопросов)">🧠 Перайсці да тэсту (20 пытанняў)</a>
         </section>
 
-    </main>
+    </main> <!-- ЗАКРЫЛИ MAIN -->
 
     <script>
         // --- ТЕМА И ЯЗЫК ---
