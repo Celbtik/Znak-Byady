@@ -6,178 +6,741 @@
     <title>Тэст: Знак Бяды</title>
     <style>
         :root {
-            --bg-base: #0f171e;
-            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(153, 27, 27, 0.15), transparent 50%),
-                           radial-gradient(circle at 85% 30%, rgba(159, 18, 57, 0.15), transparent 50%);
-            --card-bg: rgba(30, 41, 59, 0.6);
-            --card-border: rgba(255, 255, 255, 0.1);
-            --text-main: #ecf0f1; --text-muted: #94a3b8;
-            --glass-blur: blur(16px);
-            --accent: #e74c3c; --accent-light: #f87171;
-            --correct: #2ecc71; --wrong: #e74c3c;
+            --bg-base: #110b0b;
+            --bg-gradient: radial-gradient(circle at 15% 25%, rgba(231, 76, 60, 0.22), transparent 50%),
+                           radial-gradient(circle at 85% 75%, rgba(153, 27, 27, 0.25), transparent 55%);
+            --card-bg: rgba(34, 20, 20, 0.6);
+            --card-border: rgba(231, 76, 60, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #e74c3c;
+            --accent-glow: rgba(231, 76, 60, 0.5);
+            --gold: #f59e0b;
+            --option-bg: rgba(255, 255, 255, 0.04);
+            --option-hover: rgba(231, 76, 60, 0.18);
+            --correct: #10b981;
+            --wrong: #ef4444;
+            --glass-blur: blur(18px);
         }
+
         body.light-theme {
             --bg-base: #e2e8f0;
-            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(248, 113, 113, 0.2), transparent 50%),
-                           radial-gradient(circle at 85% 30%, rgba(251, 146, 60, 0.2), transparent 50%);
-            --card-bg: rgba(255, 255, 255, 0.7);
-            --card-border: rgba(255, 255, 255, 0.6);
-            --text-main: #0f172a; --text-muted: #475569;
+            --bg-gradient: radial-gradient(circle at 15% 25%, rgba(248, 113, 113, 0.28), transparent 50%),
+                           radial-gradient(circle at 85% 75%, rgba(251, 146, 60, 0.25), transparent 55%);
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --card-border: rgba(220, 38, 38, 0.35);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #dc2626;
+            --accent-glow: rgba(220, 38, 38, 0.3);
+            --gold: #b45309;
+            --option-bg: rgba(15, 23, 42, 0.04);
+            --option-hover: rgba(220, 38, 38, 0.12);
         }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-base); background-image: var(--bg-gradient);
-            background-attachment: fixed; color: var(--text-main); display: flex;
-            flex-direction: column; align-items: center; min-height: 100vh;
-            padding: 20px; padding-top: 90px; transition: background-color 0.5s, color 0.5s;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-base);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 90px 20px 50px;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
         }
-        .header {
-            width: 100%; max-width: 900px; display: flex; justify-content: space-between;
-            align-items: center; position: absolute; top: 20px; left: 50%;
-            transform: translateX(-50%); padding: 0 20px; z-index: 10;
+
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
         }
-        .nav-buttons { display: flex; gap: 15px; }
-        .btn-control {
-            padding: 10px 20px; background: var(--card-bg); color: var(--text-main);
-            border: 1px solid var(--card-border); border-radius: 30px; font-weight: bold;
-            font-size: 0.95em; cursor: pointer; backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur); transition: all 0.3s ease; text-decoration: none;
+
+        .top-bar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 16px 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 50; pointer-events: none;
         }
-        .btn-control:hover { transform: scale(1.05); background: rgba(255,255,255,0.1); }
-        .quiz-container {
-            width: 100%; max-width: 800px; background: var(--card-bg); border-radius: 24px;
-            border: 1px solid var(--card-border); backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            padding: 40px; position: relative; overflow: hidden;
+
+        .top-bar-group { display: flex; gap: 12px; pointer-events: auto; }
+
+        .btn-nav {
+            text-decoration: none; padding: 10px 18px;
+            background: var(--card-bg); color: var(--text-main);
+            border: 1px solid var(--card-border); border-radius: 30px;
+            font-weight: 700; font-size: 0.9rem; cursor: pointer;
+            backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+            transition: all 0.25s ease; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            display: inline-flex; align-items: center; gap: 6px;
         }
-        .progress-container { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
-        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); width: 0%; transition: width 0.4s ease; box-shadow: 0 0 10px var(--accent); }
-        .question-count { font-size: 0.9em; color: var(--accent-light); font-weight: bold; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
-        .question-text { font-size: 1.5em; font-weight: 700; margin-bottom: 30px; line-height: 1.3; }
-        .options-container { display: flex; flex-direction: column; gap: 15px; }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+
+        .page-header {
+            text-align: center; margin-bottom: 24px;
+            animation: fadeInDown 0.7s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--accent);
+            text-shadow: 0 0 25px rgba(231, 76, 60, 0.35);
+            margin-bottom: 6px;
+        }
+
+        .page-header p { color: var(--text-muted); font-size: 1rem; }
+
+        .quiz-card {
+            width: 100%; max-width: 740px;
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-top: 4px solid var(--accent); border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(231, 76, 60, 0.15);
+            position: relative; overflow: hidden;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .quiz-card.glow-correct {
+            border-color: var(--correct);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 35px rgba(16, 185, 129, 0.35);
+        }
+
+        .quiz-card.glow-wrong {
+            border-color: var(--wrong);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 35px rgba(239, 68, 68, 0.4);
+            animation: shakeCard 0.4s ease;
+        }
+
+        @keyframes shakeCard {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        .quiz-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; font-size: 0.95rem; font-weight: 700; color: var(--text-muted);
+        }
+
+        .streak-badge {
+            background: rgba(245, 158, 11, 0.15); color: var(--gold);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;
+            opacity: 0; transform: scale(0.8);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .streak-badge.visible { opacity: 1; transform: scale(1); }
+
+        .progress-track {
+            width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px; overflow: hidden; margin-bottom: 28px;
+        }
+
+        .progress-fill {
+            height: 100%; width: 5%;
+            background: linear-gradient(90deg, #e74c3c, #f59e0b);
+            border-radius: 10px; transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .question-text {
+            font-size: 1.35rem; font-weight: 700; line-height: 1.45;
+            margin-bottom: 24px; transition: opacity 0.25s ease;
+        }
+
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+
         .option-btn {
-            padding: 18px 25px; background: rgba(255,255,255,0.05); border: 2px solid transparent;
-            border-radius: 15px; color: var(--text-main); font-size: 1.1em; font-weight: 500;
-            text-align: left; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;
+            width: 100%; text-align: left; padding: 16px 20px;
+            background: var(--option-bg); color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px;
+            font-size: 1.02rem; font-weight: 500; line-height: 1.4;
+            cursor: pointer; display: flex; align-items: center; gap: 14px;
+            transition: all 0.25s ease;
         }
-        .option-btn:hover { background: rgba(255,255,255,0.1); transform: translateX(5px); border-color: var(--accent); }
-        .option-btn.correct { background: rgba(46, 204, 113, 0.2); border-color: var(--correct); box-shadow: 0 0 15px rgba(46, 204, 113, 0.4); }
-        .option-btn.wrong { background: rgba(231, 76, 60, 0.2); border-color: var(--wrong); box-shadow: 0 0 15px rgba(231, 76, 60, 0.4); animation: shake 0.4s ease; }
-        .option-btn:disabled { cursor: not-allowed; opacity: 0.8; }
-        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-8px); } }
-        .next-btn { margin-top: 30px; padding: 15px 30px; background: var(--accent); color: white; border: none; border-radius: 30px; font-size: 1.1em; font-weight: bold; cursor: pointer; display: none; transition: all 0.3s; float: right; }
-        .next-btn:hover { background: var(--accent-light); box-shadow: 0 0 20px var(--accent); transform: scale(1.05); }
-        .result-screen { display: none; text-align: center; }
-        .result-screen h2 { font-size: 2.5em; color: var(--accent); margin-bottom: 20px; text-shadow: 0 0 20px rgba(231, 76, 60, 0.4); }
-        .score-display { font-size: 4em; font-weight: 900; color: var(--text-main); margin-bottom: 10px; }
-        .feedback-text { font-size: 1.2em; color: var(--text-muted); margin-bottom: 40px; font-style: italic; }
-        .review-section { text-align: left; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; margin-bottom: 30px; max-height: 300px; overflow-y: auto; }
-        .review-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .review-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .review-q { font-weight: bold; margin-bottom: 5px; }
-        .review-a { font-size: 0.9em; color: var(--correct); }
-        .restart-btn { padding: 15px 40px; background: var(--accent); color: white; border: none; border-radius: 30px; font-size: 1.2em; font-weight: bold; cursor: pointer; transition: all 0.3s; }
-        .restart-btn:hover { background: var(--accent-light); transform: scale(1.05); box-shadow: 0 0 20px var(--accent); }
-        @media (max-width: 768px) { .quiz-container { padding: 25px; } .question-text { font-size: 1.2em; } .option-btn { font-size: 1em; padding: 15px; } .score-display { font-size: 3em; } }
+
+        body.light-theme .option-btn { border-color: rgba(15, 23, 42, 0.12); }
+
+        .option-btn:hover:not(:disabled) {
+            background: var(--option-hover);
+            border-color: var(--accent);
+            transform: translateX(6px);
+        }
+
+        .option-letter {
+            min-width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(231, 76, 60, 0.2); color: var(--gold);
+            font-weight: 800; display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; transition: all 0.25s ease;
+        }
+
+        .option-btn.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: var(--correct) !important; font-weight: 700;
+        }
+        .option-btn.correct .option-letter { background: var(--correct); color: #fff; }
+
+        .option-btn.wrong {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: var(--wrong) !important;
+        }
+        .option-btn.wrong .option-letter { background: var(--wrong); color: #fff; }
+        .option-btn:disabled { cursor: default; }
+
+        .explanation-box {
+            margin-top: 20px; padding: 14px 18px; border-radius: 12px;
+            background: rgba(231, 76, 60, 0.12); border-left: 4px solid var(--gold);
+            font-size: 0.95rem; line-height: 1.5; color: var(--text-main);
+            display: none; animation: fadeIn 0.3s ease;
+        }
+
+        .actions-row { margin-top: 26px; display: flex; justify-content: flex-end; }
+
+        .btn-primary {
+            padding: 14px 30px; background: linear-gradient(135deg, #e74c3c, #b91c1c);
+            color: #fff; border: none; border-radius: 14px;
+            font-size: 1rem; font-weight: 700; cursor: pointer;
+            box-shadow: 0 8px 25px var(--accent-glow); transition: all 0.25s ease;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px var(--accent-glow);
+        }
+
+        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .result-screen { display: none; text-align: center; animation: fadeIn 0.5s ease; }
+
+        .result-score {
+            font-size: 3.5rem; font-weight: 900; color: var(--gold);
+            text-shadow: 0 0 25px rgba(245, 158, 11, 0.35); margin: 12px 0 8px;
+        }
+
+        .result-rank {
+            display: inline-block; padding: 6px 18px; border-radius: 20px;
+            background: rgba(231, 76, 60, 0.2); border: 1px solid var(--accent);
+            color: var(--gold); font-weight: 700; margin-bottom: 24px;
+        }
+
+        .mistakes-section {
+            text-align: left; margin-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 20px;
+        }
+
+        .mistakes-section h3 { margin-bottom: 14px; font-size: 1.2rem; color: var(--gold); }
+
+        .mistake-item {
+            background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+            font-size: 0.95rem; line-height: 1.45;
+        }
+
+        .mistake-q { font-weight: 700; margin-bottom: 6px; }
+        .mistake-your { color: var(--wrong); }
+        .mistake-right { color: var(--correct); font-weight: 600; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 600px) {
+            body { padding-top: 80px; }
+            .quiz-card { padding: 22px 18px; }
+            .question-text { font-size: 1.15rem; }
+            .option-btn { padding: 14px 14px; font-size: 0.95rem; }
+        }
     </style>
 </head>
 <body>
-    <div class="header">
-        <a href="index.html" class="btn-control">🏠 На галоўную</a>
-        <div class="nav-buttons">
-            <button class="btn-control" onclick="toggleTheme()">🌙 Тэма</button>
-            <button class="btn-control" onclick="toggleLang()">RU / BY</button>
-        </div>
-    </div>
-    <div class="quiz-container">
-        <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
-        <div id="quiz-content">
-            <div class="question-count" id="question-count">Пытанне 1 з 15</div>
-            <div class="question-text" id="question-text">Загрузка пытання...</div>
-            <div class="options-container" id="options-container"></div>
-            <button class="next-btn" id="next-btn" onclick="nextQuestion()">Далей →</button>
-        </div>
-        <div class="result-screen" id="result-screen">
-            <h2 data-be="Тэст скончаны!" data-ru="Тест окончен!">Тэст скончаны!</h2>
-            <div class="score-display" id="score-display">0 / 15</div>
-            <div class="feedback-text" id="feedback-text"></div>
-            <div class="review-section">
-                <h3 style="margin-bottom: 15px; color: var(--accent);" data-be="Разбор памылак" data-ru="Разбор ошибок">Разбор памылак</h3>
-                <div id="review-list"></div>
-            </div>
-            <button class="restart-btn" onclick="startQuiz()" data-be="Пачаць спачатку" data-ru="Начать сначала">Пачаць спачатку</button>
-        </div>
-    </div>
-    <script>
-        let currentLang = localStorage.getItem('siteLang') || 'be';
-        let currentTheme = localStorage.getItem('siteTheme') || 'dark';
-        let currentQuestionIndex = 0, score = 0, userAnswers = [], shuffledQuestions = [];
 
-        const allQuestions = [
-            { type: 'text', be: { q: "Дзе адбываюцца падзеі твора «Знак бяды»?", options: ["На хутары Яхімоўшчына", "У вёсцы Альшаны", "У Мінску", "У Сібіры"], correct: 0 }, ru: { q: "Где происходят события произведения «Знак беды»?", options: ["На хуторе Яхимовщина", "В деревне Ольшаны", "В Минске", "В Сибири"], correct: 0 } },
-            { type: 'text', be: { q: "Колькі гадоў было Сцепанідзе Багацька?", options: ["Каля 50 гадоў", "Каля 30 гадоў", "Каля 70 гадоў", "Каля 20 гадоў"], correct: 0 }, ru: { q: "Сколько лет было Степаниде Богатько?", options: ["Около 50 лет", "Около 30 лет", "Около 70 лет", "Около 20 лет"], correct: 0 } },
-            { type: 'text', be: { q: "Што рабіла Сцепаніда, каб супраціўляцца акупантам спачатку?", options: ["Хавала парсючка і псавала малако", "Страляла з вінтоўкі", "Пісала лістоўкі", "Падарвала мост"], correct: 0 }, ru: { q: "Что делала Степанида, чтобы сопротивляться оккупантам сначала?", options: ["Прятала поросенка и портила молоко", "Стреляла из винтовки", "Писала листовки", "Подорвала мост"], correct: 0 } },
-            { type: 'text', be: { q: "Што зрабіла Сцепаніда пасля арышту мужа?", options: ["Замычылася ў істопцы і падпаліла сябе", "Пачакала яго вяртання", "Уцякла ў лес", "Здалася паліцыі"], correct: 0 }, ru: { q: "Что сделала Степанида после ареста мужа?", options: ["Заперлась в кладовке и подожгла себя", "Подождала его возвращения", "Убежала в лес", "Сдалась полиции"], correct: 0 } },
-            { type: 'text', be: { q: "Чым займаўся Пятрок Багацька да вайны, акрамя працы?", options: ["Іграў на скрыпцы", "Пісаў вершы", "Быў настаўнікам", "Служыў у арміі"], correct: 0 }, ru: { q: "Чем занимался Петр Богатько до войны, кроме труда?", options: ["Играл на скрипке", "Писал стихи", "Был учителем", "Служил в армии"], correct: 0 } },
-            { type: 'text', be: { q: "Як называлі Пятрока Багацьку за яго характар?", options: ["Ціхі і памяркоўны", "Жорсткі і агрэсіўны", "Хітры і падступны", "Вясёлы і бесклапотны"], correct: 0 }, ru: { q: "Как называли Петра Богатько за его характер?", options: ["Тихий и рассудительный", "Жестокий и агрессивный", "Хитрый и коварный", "Веселый и беспечный"], correct: 0 } },
-            { type: 'text', be: { q: "Хто такі Зміцер Гуж?", options: ["Мясцовы паліцай, які помсціць за раскулачванне", "Партызанскі камандзір", "Сын Багацькаў", "Сябар Пятра"], correct: 0 }, ru: { q: "Кто такой Дмитрий Гуж?", options: ["Местный полицай, который мстит за раскулачивание", "Партизанский командир", "Сын Богатько", "Друг Петра"], correct: 0 } },
-            { type: 'text', be: { q: "Хто такі Патап Каландзёнак?", options: ["Беспрынцыпны прыстасаванец, былы актывіст калектывізацыі", "Смелы партызан", "Сябар Пятра", "Настаўнік"], correct: 0 }, ru: { q: "Кто такой Потап Колендёнок?", options: ["Беспринципный приспособленец, бывший активист коллективизации", "Смелый партизан", "Друг Петра", "Учитель"], correct: 0 } },
-            { type: 'text', be: { q: "Якія рысы характару былі ў Сцепаніды?", options: ["Працавітасць і бескампраміснасць", "Боязь і пакорлівасць", "Хітрасць і подласць", "Раўнадушша"], correct: 0 }, ru: { q: "Какие черты характера были у Степаниды?", options: ["Трудолюбие и бескомпромиссность", "Страх и покорность", "Хитрость и подлость", "Равнодушие"], correct: 0 } },
-            { type: 'text', be: { q: "Хто з'яўляецца аўтарам твора «Знак бяды»?", options: ["Васіль Быкаў", "Уладзімір Караткевіч", "Янка Купала", "Іван Мележ"], correct: 0 }, ru: { q: "Кто является автором произведения «Знак беды»?", options: ["Василь Быков", "Владимир Короткевич", "Янка Купала", "Иван Мележ"], correct: 0 } },
-            { type: 'text', be: { q: "Што сімвалізуе назва твора?", options: ["Непазбежнасць трагедыі", "Прыкмету надвор'я", "Свята", "Папярэджанне пра пажар"], correct: 0 }, ru: { q: "Что символизирует название произведения?", options: ["Неизбежность трагедии", "Примету погоды", "Праздник", "Предупреждение о пожаре"], correct: 0 } },
-            { type: 'text', be: { q: "Якую бомбу дастала Сцепаніда, каб падарваць мост?", options: ["Нямецкую", "Савецкую", "Англійскую", "Французскую"], correct: 0 }, ru: { q: "Какую бомбу достала Степанида, чтобы подорвать мост?", options: ["Немецкую", "Советскую", "Английскую", "Французскую"], correct: 0 } },
-            { type: 'text', be: { q: "Як паводзіў сябе Пятрок перад гібеллю?", options: ["Адкрыта выказваў пагарду ворагам", "Прасіў літасці", "Маўчаў", "Спрабаваў уцячы"], correct: 0 }, ru: { q: "Как вел себя Петр перед гибелью?", options: ["Открыто высказывал презрение врагам", "Просил пощады", "Молчал", "Пытался убежать"], correct: 0 } },
-            { type: 'text', be: { q: "Якое галоўнае пытанне ставіць Быкаў у творы?", options: ["Як захаваць чалавечнасць на вайне?", "Як разбагацець?", "Як знайсці каханне?", "Як уратаваць ураджай?"], correct: 0 }, ru: { q: "Какой главный вопрос ставит Быков в произведении?", options: ["Как сохранить человечность на войне?", "Как разбогатеть?", "Как найти любовь?", "Как спасти урожай?"], correct: 0 } },
-            { type: 'text', be: { q: "Чаму творы Васіля Быкава лічацца трагічнымі?", options: ["Ён паказваў вайну без прыкрас і ілюзій", "Ён не любіў сваіх герояў", "У іх заўсёды дрэнны канец", "Ён пісаў толькі пра смерць"], correct: 0 }, ru: { q: "Почему произведения Василя Быкова считаются трагичными?", options: ["Он показывал войну без прикрас и иллюзий", "Он не любил своих героев", "В них всегда плохой конец", "Он писал только о смерти"], correct: 0 } }
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="top-bar">
+        <div class="top-bar-group">
+            <a href="index.html" class="btn-nav" id="home-btn">🏠 На галоўную</a>
+        </div>
+        <div class="top-bar-group">
+            <button class="btn-nav" id="theme-btn" onclick="toggleTheme()">🌙 Тэма</button>
+            <button class="btn-nav" onclick="toggleLanguage()">RU / BY</button>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <h1 id="page-title">Тэст: Знак Бяды</h1>
+        <p id="page-subtitle">Васіль Быкаў · 20 пытанняў паводле аповесці</p>
+    </div>
+
+    <!-- Экран з пытаннямі -->
+    <div class="quiz-card" id="quiz-screen">
+        <div class="quiz-meta">
+            <span id="question-counter">Пытанне 1 з 20</span>
+            <span class="streak-badge" id="streak-badge">🔥 2 запар!</span>
+        </div>
+        
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="question-text" id="question-text">Загрузка пытання...</div>
+        
+        <div class="options-list" id="options-list"></div>
+        
+        <div class="explanation-box" id="explanation-box"></div>
+
+        <div class="actions-row">
+            <button class="btn-primary" id="next-btn" disabled>Далей →</button>
+        </div>
+    </div>
+
+    <!-- Экран вынікаў -->
+    <div class="quiz-card result-screen" id="result-screen">
+        <h2 id="result-heading">Тэст скончаны!</h2>
+        <div class="result-score" id="result-score">0 / 20</div>
+        <div class="result-rank" id="result-rank">Знаўца твора</div>
+        <button class="btn-primary" id="restart-btn" onclick="restartQuiz()">↻ Пачаць спачатку</button>
+        
+        <div class="mistakes-section">
+            <h3 id="mistakes-title">Разбор памылак</h3>
+            <div id="mistakes-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentLang = urlParams.get('lang') === 'ru' ? 'ru' : 'be';
+
+        const uiText = {
+            be: {
+                docTitle: 'Тэст: Знак Бяды',
+                home: '🏠 На галоўную',
+                theme: '🌙 Тэма',
+                title: 'Тэст: Знак Бяды',
+                subtitle: 'Васіль Быкаў · 20 пытанняў паводле аповесці',
+                counter: (curr, total) => `Пытанне ${curr} з ${total}`,
+                streak: (n) => `🔥 ${n} запар!`,
+                next: 'Далей →',
+                finish: 'Завяршыць тэст ✦',
+                resultHeading: 'Тэст скончаны!',
+                restart: '↻ Пачаць спачатку',
+                mistakesTitle: 'Разбор памылак',
+                noMistakes: '🎉 Бліскуча! Ніводнай памылкі — вы выдатна ведаеце аповесць Васіля Быкава!',
+                yourAns: 'Ваш адказ: ',
+                rightAns: 'Правільны адказ: ',
+                ranks: [
+                    { min: 18, text: '🔥 Выдатны знаўца прозы Васіля Быкава' },
+                    { min: 14, text: '📖 Уважлівы чытач' },
+                    { min: 9,  text: '🌾 Добры ведальнік сюжэта' },
+                    { min: 0,  text: '🕯️ Варта перачытаць аповесць' }
+                ]
+            },
+            ru: {
+                docTitle: 'Тест: Знак беды',
+                home: '🏠 На главную',
+                theme: '🌙 Тема',
+                title: 'Тест: Знак беды',
+                subtitle: 'Василь Быков · 20 вопросов по повести',
+                counter: (curr, total) => `Вопрос ${curr} из ${total}`,
+                streak: (n) => `🔥 ${n} подряд!`,
+                next: 'Далее →',
+                finish: 'Завершить тест ✦',
+                resultHeading: 'Тест окончен!',
+                restart: '↻ Начать сначала',
+                mistakesTitle: 'Разбор ошибок',
+                noMistakes: '🎉 Блестяще! Ни одной ошибки — вы отлично знаете повесть Василя Быкова!',
+                yourAns: 'Ваш ответ: ',
+                rightAns: 'Правильный ответ: ',
+                ranks: [
+                    { min: 18, text: '🔥 Превосходный знаток прозы Василя Быкова' },
+                    { min: 14, text: '📖 Внимательный читатель' },
+                    { min: 9,  text: '🌾 Хорошее знание сюжета' },
+                    { min: 0,  text: '🕯️ Стоит перечитать повесть' }
+                ]
+            }
+        };
+
+        const rawQuestions = [
+            {
+                be: { q: 'Як называецца хутар, на якім жывуць галоўныя героі аповесці Пятрок і Сцепаніда Багацькі?', options: ['Альшаны', 'Яхімоўшчына', 'Курапаты', 'Забалоцце'], exp: 'Хутар атрымаў назву Яхімоўшчына па прозвішчы свайго былога ўладальніка — пана Яхімоўскага.' },
+                ru: { q: 'Как называется хутор, на котором живут главные герои повести Петрок и Степанида Богатьки?', options: ['Ольшаны', 'Яхимовщина', 'Куропаты', 'Заболотье'], exp: 'Хутор получил название Яхимовщина по фамилии своего прежнего владельца — пана Яхимовского.' },
+                correct: 1
+            },
+            {
+                be: { q: 'З чаго пачынаецца апісанне хутара ў самым пачатку аповесці «Знак бяды»?', options: ['З пажару на сядзібе', 'Са змрочнага папялішча, абгарэлых ліп і каменнага падмурка', 'З вяселля Петрака і Сцепаніды', 'З прыезду нямецкага абозу'], exp: 'Быкаў пачынае твор з карціны знішчанага вайной папялішча, адразу задаючы трагічны тон.' },
+                ru: { q: 'С чего начинается описание хутора в самом начале повести «Знак беды»?', options: ['С пожара на усадьбе', 'С мрачного пепелища, обгоревших лип и каменного фундамента', 'Со свадьбы Петрока и Степаниды', 'С приезда немецкого обоза'], exp: 'Быков начинает произведение с картины уничтоженного войной пепелища, сразу задавая трагический тон.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Кім быў пан Яхімоўскі, якому раней належаў фальварак?', options: ['Жорсткім тыранам, які здзекаваўся з сялян', 'Інтэлігентным, добрым і спагадлівым чалавекам, які спачуваў простым людзям', 'Афіцэрам нямецкай арміі', 'Багатым купцом з Мінска'], exp: 'Пан Яхімоўскі быў мяккім і справядлівым чалавекам, які добра ставіўся да батракоў, у тым ліку да Сцепаніды.' },
+                ru: { q: 'Кем был пан Яхимовский, которому раньше принадлежал фольварк?', options: ['Жестоким тираном, издевавшимся над крестьянами', 'Интеллигентным, добрым и отзывчивым человеком, сочувствовавшим простым людям', 'Офицером немецкой армии', 'Богатым купцом из Минска'], exp: 'Пан Яхимовский был мягким и справедливым человеком, хорошо относившимся к батракам, включая Степаниду.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Які трагічны выпадак адбыўся на хутары ў гады калектывізацыі (перадваенны час)?', options: ['Згарэла хата Петрака', 'Павесіўся пастушок Янка Ганчарык', 'Загінуў сын Петрака і Сцепаніды', 'У вёсцы здарыўся голад'], exp: 'Нямое дзіця Янка Ганчарык не вытрымаў несправядлівасці і трагічна загінуў, што стала першым знакам бяды.' },
+                ru: { q: 'Какой трагический случай произошёл на хуторе в годы коллективизации (довоенное время)?', options: ['Сгорела хата Петрока', 'Повесился пастушок Янка Гончарик', 'Погиб сын Петрока и Степаниды', 'В деревне случился голод'], exp: 'Немой мальчик-пастушок Янка Гончарик не выдержал несправедливости и погиб, что стало первым знаком беды.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Чым скончылася дзейнасць камісара Левановіча, які праводзіў раскулачванне ў вёсцы?', options: ['Ён стаў старшынёй калгаса', 'Яго забілі стрэлам з абрэза ў лесе', 'Ён з’ехаў у горад', 'Ён перайшоў на бок немцаў'], exp: 'Камісар Левановіч быў забіты праціўнікамі калектывізацыі, а віну паспрабавалі зваліць на нявінных.' },
+                ru: { q: 'Чем закончилась деятельность комиссара Левоновича, проводившего раскулачивание в деревне?', options: ['Он стал председателем колхоза', 'Его убили выстрелом из обреза в лесу', 'Он уехал в город', 'Он перешёл на сторону немцев'], exp: 'Комиссар Левонович был убит противниками коллективизации, а вину попытались свалить на невиновных.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Чаму Сцепаніда і Пятрок атрымалі зямлю на хутары Яхімоўшчына пасля рэвалюцыі?', options: ['Яны купілі яе за вялікія грошы', 'Ім выдзелілі надзел як былым батракам пры падзеле панскай зямлі', 'Яны выйгралі яе ў карты', 'Яна дасталася ім у спадчыну ад бацькоў'], exp: 'Пасля рэвалюцыі былую панскую зямлю падзялілі паміж беднымі сялянамі і батракамі.' },
+                ru: { q: 'Почему Степанида и Петрок получили землю на хуторе Яхимовщина после революции?', options: ['Они купили её за большие деньги', 'Им выделили надел как бывшим батракам при разделе панской земли', 'Они выиграли её в карты', 'Она досталась им в наследство от родителей'], exp: 'После революции бывшую панскую землю разделили между бедными крестьянами и батраками.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Які характар меў Пятрок Багацька ў параўнанні са Сцепанідай?', options: ['Рашучы, непрымірымы і гатовы да адкрытага бунту', 'Мяккі, асцярожны, лагодны чалавек, які імкнуўся пазбегнуць канфліктаў', 'Жорсткі і скупы гаспадар', 'Абыякавы да сям’і і зямлі'], exp: 'Пятрок па сваёй натуры быў чалавекам мірным і цярплівым, спадзяваўся перачакаць ліхалецце.' },
+                ru: { q: 'Какой характер был у Петрока Богатьки по сравнению со Степанидой?', options: ['Решительный, непримиримый и готовый к открытому бунту', 'Мягкий, осторожный, покладистый человек, стремившийся избежать конфликтов', 'Жестокий и скупой хозяин', 'Равнодушный к семье и земле'], exp: 'Петрок по своей натуре был человеком мирным и терпеливым, надеялся переждать лихолетье.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Якую галоўную маральную рысу характару ўвасабляе Сцепаніда Багацька?', options: ['Пакорлівасць перад любой уладай', 'Абвостранае пачуццё справядлівасці, чалавечай годнасці і непрымірымасць да зла', 'Імкненне да багацця любой цаной', 'Баязлівасць і раўнадушша'], exp: 'Сцепаніда не можа змірыцца з гвалтам і несправядлівасцю, нават калі гэта пагражае яе жыццю.' },
+                ru: { q: 'Какую главную нравственную черту характера воплощает Степанида Богатька?', options: ['Покорность перед любой властью', 'Обострённое чувство справедливости, человеческого достоинства и непримиримость ко злу', 'Стремление к богатству любой ценой', 'Трусость и равнодушие'], exp: 'Степанида не может смириться с насилием и несправедливостью, даже когда это грозит её жизни.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Як паводзяць сябе нямецкія салдаты, калі пасяляюцца на хутары ў Петрака і Сцепаніды?', options: ['Плацяць за прадукты і дапамагаюць па гаспадарцы', 'Паводзяць сябе як поўныя гаспадары, забіраюць ежу, жывёлу і патрабуюць паслуг', 'Адразу спальваюць хату', 'Ахоўваюць хутар ад паліцаяў'], exp: 'Акупанты без сораму рабуюць сялянскую гаспадарку і прыніжаюць старых людзей.' },
+                ru: { q: 'Как ведут себя немецкие солдаты, когда поселяются на хуторе у Петрока и Степаниды?', options: ['Платят за продукты и помогают по хозяйству', 'Ведут себя как полные хозяева, забирают еду, скот и требуют прислуживать', 'Сразу сжигают хату', 'Охраняют хутор от полицаев'], exp: 'Оккупанты бесцеремонно грабят крестьянское хозяйство и унижают пожилых людей.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Хто з мясцовых жыхароў стаў паліцаем і асабліва жорстка здзекаваўся з землякоў?', options: ['Камісар Левановіч', 'Гуж (сын раскулачанага селяніна)', 'Пастушок Янка', 'Сын Петрака Федзя'], exp: 'Гуж, азлоблены на ўвесь свет, пайшоў служыць акупантам і стаў галоўным катам для аднавяскоўцаў.' },
+                ru: { q: 'Кто из местных жителей стал полицаем и особенно жестоко издевался над земляками?', options: ['Комиссар Левонович', 'Гуж (сын раскулаченного крестьянина)', 'Пастушок Янка', 'Сын Петрока Федя'], exp: 'Гуж, озлобленный на весь свет, пошёл служить оккупантам и стал главным палачом для односельчан.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Які ўчынак Сцепаніды стаў яе першым адкрытым пратэстам супраць акупантаў?', options: ['Яна падарвала нямецкі штаб', 'Яна патапіла ў студні (калодзежы) нямецкую вінтоўку', 'Яна ўцякла ў лес да партызан', 'Яна атруціла нямецкага афіцэра'], exp: 'Сцепаніда схавала і кінула ў студню нямецкую вінтоўку, пазбавіўшы ворага зброі.' },
+                ru: { q: 'Какой поступок Степаниды стал её первым открытым протестом против оккупантов?', options: ['Она взорвала немецкий штаб', 'Она утопила в колодце немецкую винтовку', 'Она убежала в лес к партизанам', 'Она отравила немецкого офицера'], exp: 'Степанида спрятала и бросила в колодец немецкую винтовку, лишив врага оружия.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Што зрабіла Сцепаніда з парсюком, якога паліцаі і немцы збіраліся забраць з хутара?', options: ['Аддала яго без спрэчак', 'Атруціла і забіла, каб не дастаўся ворагам', 'Схавала ў лесе', 'Прадала на рынку'], exp: 'Сцепаніда вырашыла, што лепш знішчыць жывёлу, чым карміць ёю акупантаў і здраднікаў.' },
+                ru: { q: 'Что сделала Степанида с поросёнком, которого полицаи и немцы собирались забрать с хутора?', options: ['Отдала его без споров', 'Отравила и убила, чтобы не достался врагам', 'Спрятала в лесу', 'Продала на рынке'], exp: 'Степанида решила, что лучше уничтожить живность, чем кормить ею оккупантов и предателей.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Навошта Пятрок таемна гнаў самагонку на хутары падчас акупацыі?', options: ['Каб прадаваць яе ў горадзе', 'Каб залагодзіць немцаў і паліцаяў і ўратаваць сябе са Сцепанідай ад расправы', 'З-за ўласнай слабасці да алкаголю', 'Па загадзе партызан'], exp: 'Пятрок спадзяваўся, што гарэлка змякчыць жорсткасць паліцаяў і немцаў, але гэта не выратавала.' },
+                ru: { q: 'Зачем Петрок тайно гнал самогон на хуторе во время оккупации?', options: ['Чтобы продавать его в городе', 'Чтобы задобрить немцев и полицаев и спасти себя со Степанидой от расправы', 'Из-за собственной слабости к алкоголю', 'По приказу партизан'], exp: 'Петрок надеялся, что водка смягчит жестокость полицаев и немцев, но это не спасло.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Які трагічны лёс напаткаў Петрака Багацьку?', options: ['Ён загінуў на фронце', 'Яго арыштавалі і забілі паліцаі (Гуж і Патап)', 'Ён памёр ад хваробы пасля вайны', 'Ён згарэў у хаце разам са Сцепанідай'], exp: 'Паліцаі схапілі Петрака, вывезлі з хутара і жорстка расправіліся з ім.' },
+                ru: { q: 'Какая трагическая судьба постигла Петрока Богатьку?', options: ['Он погиб на фронте', 'Его арестовали и убили полицаи (Гуж и Потап)', 'Он умер от болезни после войны', 'Он сгорел в хате вместе со Степанидой'], exp: 'Полицаи схватили Петрока, увезли с хутора и жестоко расправились с ним.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Што знайшла Сцепаніда ў лесе каля дарогі, калі вырашыла адпомсціць акупантам?', options: ['Скрыню з гранатамі', 'Неразарваную авіяцыйную бомбу', 'Партызанскі склад зброі', 'Старую міну часоў Першай сусветнай'], exp: 'Сцепаніда знайшла неразарваную нямецкую бомбу і з вялікімі цяжкасцямі прыцягнула яе да хутара.' },
+                ru: { q: 'Что нашла Степанида в лесу у дороги, когда решила отомстить оккупантам?', options: ['Ящик с гранатами', 'Неразорвавшуюся авиационную бомбу', 'Партизанский склад оружия', 'Старую мину времён Первой мировой'], exp: 'Степанида нашла неразорвавшуюся немецкую бомбу и с огромным трудом притащила её к хутору.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Навошта Сцепаніда схавала бомбу пад мостам каля хутара?', options: ['Каб падарваць нямецкую машыну ці абоз', 'Каб схаваць яе ад дзяцей', 'Каб перадаць партызанам', 'Каб падарваць сваю хату'], exp: 'Яна хацела падарваць машыну з немцамі, аднак ворагі выпадкова знайшлі бомбу і абясшкодзілі яе.' },
+                ru: { q: 'Зачем Степанида спрятала бомбу под мостом возле хутора?', options: ['Чтобы взорвать немецкую машину или обоз', 'Чтобы спрятать её от детей', 'Чтобы передать партизанам', 'Чтобы взорвать свою хату'], exp: 'Она хотела взорвать машину с немцами, однако враги случайно обнаружили бомбу и обезвредили её.' },
+                correct: 0
+            },
+            {
+                be: { q: 'Як паводзіць сябе Сцепаніда ў фінале аповесці, калі паліцаі акружаюць яе хату?', options: ['Здаецца ў палон і просіць літасці', 'Зачыняецца ў хаце, аблівае яе газай і падпальвае сябе, не даючыся ворагам жывой', 'Уцякае праз акно ў лес', 'Хаваецца ў склепе'], exp: 'Самаспаленне Сцепаніды — гэта акт найвышэйшай духоўнай перамогі і непакорнасці перад злом.' },
+                ru: { q: 'Как ведёт себя Степанида в финале повести, когда полицаи окружают её хату?', options: ['Сдаётся в плен и просит пощады', 'Запирается в хате, обливает её керосином и поджигает себя, не сдаваясь врагам живой', 'Убегает через окно в лес', 'Прячется в погребе'], exp: 'Самосожжение Степаниды — это акт высшей духовной победы и непокорности перед злом.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Якія вобразы-сімвалы ў аповесці з’яўляюцца «знакамі бяды»?', options: ['Толькі нямецкія танкі на дарозе', 'Крыж на Галгофе, сляпы жабрак, забіты жаўрук, смерць пастушка Янкі і папялішча', 'Чорны воран і разбітае люстэрка', 'Зацьменне сонца'], exp: 'Быкаў насычае твор прадчуваннямі трагедыі: стары крыж, знявечаная прырода і пакуты бязвінных людзей.' },
+                ru: { q: 'Какие образы-символы в повести являются «знаками беды»?', options: ['Только немецкие танки на дороге', 'Крест на Голгофе, слепой нищий, убитый жаворонок, смерть пастушка Янки и пепелище', 'Чёрный ворон и разбитое зеркало', 'Солнечное затмение'], exp: 'Быков насыщает произведение предчувствиями трагедии: старый крест, изуродованная природа и страдания невинных людей.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Што застаецца цэлым на папялішчы хутара ў фінале твора як сімвал памяці і жыцця?', options: ['Старая паветка', 'Каменны падмурак, калодзеж, абгарэлыя ліпы і бомба, якую ўжо не абясшкодзіць ворагам', 'Толькі паркан вакол саду', 'Нічога не застаецца'], exp: 'Сцепаніда паспела перахаваць бомбу так, што яна засталася небяспечным напамінам і пагрозай для акупантаў.' },
+                ru: { q: 'Что остаётся на пепелище хутора в финале произведения как символ памяти и возмездия?', options: ['Старый сарай', 'Каменный фундамент, колодец, обгоревшие липы и бомба, которую уже не обезвредить врагам', 'Только забор вокруг сада', 'Ничего не остаётся'], exp: 'Степанида успела перепрятать бомбу так, что она осталась грозным напоминанием и возмездием для оккупантов.' },
+                correct: 1
+            },
+            {
+                be: { q: 'Якая галоўная філасофская ідэя аповесці Васіля Быкава «Знак бяды»?', options: ['Трэба прыстасоўвацца да любых абставін, каб выжыць', 'Чалавек застаецца чалавекам толькі тады, калі не мірыцца са злом і захоўвае сумленне да канца', 'Вайна заўсёды знішчае памяць пра мінулае', 'Адзін чалавек нічога не можа змяніць'], exp: 'Быкаў сцвярджае веліч маральнага выбару: нават гінучы фізічна, чалавек перамагае духоўна.' },
+                ru: { q: 'Какова главная философская идея повести Василя Быкова «Знак беды»?', options: ['Нужно приспосабливаться к любым обстоятельствам, чтобы выжить', 'Человек остаётся человеком только тогда, когда не мирится со злом и сохраняет совесть до конца', 'Война всегда уничтожает память о прошлом', 'Один человек ничего не может изменить'], exp: 'Быков утверждает величие нравственного выбора: даже погибая физически, человек побеждает духовно.' },
+                correct: 1
+            }
         ];
 
-        function applyTheme() { if (currentTheme === 'light') document.body.classList.add('light-theme'); else document.body.classList.remove('light-theme'); }
-        function toggleTheme() { currentTheme = currentTheme === 'dark' ? 'light' : 'dark'; localStorage.setItem('siteTheme', currentTheme); applyTheme(); }
-        function updateLangUI() {
-            document.querySelectorAll('[data-be]').forEach(el => { if(el.id !== 'question-text' && el.id !== 'question-count') el.innerHTML = el.getAttribute(`data-${currentLang}`); });
-            if(shuffledQuestions.length > 0 && currentQuestionIndex < 15) { renderQuestion(); } else if (currentQuestionIndex >= 15) { showResults(); }
-        }
-        function toggleLang() { currentLang = currentLang === 'be' ? 'ru' : 'be'; localStorage.setItem('siteLang', currentLang); updateLangUI(); }
-        function shuffle(array) { let c = array.length, r; while (c != 0) { r = Math.floor(Math.random() * c); c--; [array[c], array[r]] = [array[r], array[c]]; } return array; }
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let answered = false;
+        let userMistakes = [];
+        const letters = ['А', 'Б', 'В', 'Г'];
 
-        function startQuiz() {
-            shuffledQuestions = shuffle([...allQuestions]);
-            shuffledQuestions = shuffledQuestions.map(q => {
-                let langData = q[currentLang];
-                let optionsWithIndex = langData.options.map((opt, index) => ({ text: opt, isCorrect: index === langData.correct }));
-                shuffle(optionsWithIndex);
-                return { ...q, shuffledOptions: optionsWithIndex.map(o => o.text), newCorrect: optionsWithIndex.findIndex(o => o.isCorrect) };
+        // ФУНКЦИЯ ПЕРЕМЕШИВАНИЯ (Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Инициализация теста с перемешиванием
+        function initQuiz() {
+            // 1. Перемешиваем порядок вопросов
+            questions = shuffleArray([...rawQuestions]);
+
+            // 2. Перемешиваем варианты ответов (синхронно для be/ru)
+            questions.forEach(q => {
+                ['be', 'ru'].forEach(lang => {
+                    const opts = q[lang].options.map((text, index) => ({
+                        text: text,
+                        isCorrect: index === q.correct
+                    }));
+                    shuffleArray(opts);
+                    q[lang].options = opts.map(o => o.text);
+                    if (lang === 'be') {
+                        q.correct = opts.findIndex(o => o.isCorrect);
+                    }
+                });
             });
-            currentQuestionIndex = 0; score = 0; userAnswers = [];
+
+            currentIndex = 0;
+            score = 0;
+            streak = 0;
+            userMistakes = [];
             document.getElementById('result-screen').style.display = 'none';
-            document.getElementById('quiz-content').style.display = 'block';
+            document.getElementById('quiz-screen').style.display = 'block';
             renderQuestion();
         }
+
+        function updateStaticUI() {
+            const t = uiText[currentLang];
+            document.title = t.docTitle;
+            document.documentElement.lang = currentLang;
+            document.getElementById('home-btn').innerText = t.home;
+            document.getElementById('theme-btn').innerText = t.theme;
+            document.getElementById('page-title').innerText = t.title;
+            document.getElementById('page-subtitle').innerText = t.subtitle;
+            document.getElementById('result-heading').innerText = t.resultHeading;
+            document.getElementById('restart-btn').innerText = t.restart;
+            document.getElementById('mistakes-title').innerText = t.mistakesTitle;
+        }
+
         function renderQuestion() {
-            const q = shuffledQuestions[currentQuestionIndex];
-            document.getElementById('progress-bar').style.width = `${(currentQuestionIndex / 15) * 100}%`;
-            document.getElementById('question-count').innerText = currentLang === 'be' ? `Пытанне ${currentQuestionIndex + 1} з 15` : `Вопрос ${currentQuestionIndex + 1} из 15`;
-            document.getElementById('question-text').innerText = q[currentLang].q;
-            const container = document.getElementById('options-container'); container.innerHTML = '';
-            q.shuffledOptions.forEach((opt, index) => { const btn = document.createElement('button'); btn.className = 'option-btn'; btn.innerText = opt; btn.onclick = () => selectAnswer(index, btn); container.appendChild(btn); });
-            document.getElementById('next-btn').style.display = 'none';
+            answered = false;
+            const t = uiText[currentLang];
+            const qData = questions[currentIndex][currentLang];
+            const card = document.getElementById('quiz-screen');
+            card.classList.remove('glow-correct', 'glow-wrong');
+            
+            document.getElementById('question-counter').innerText = t.counter(currentIndex + 1, questions.length);
+            document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+            
+            const streakBadge = document.getElementById('streak-badge');
+            if (streak >= 2) {
+                streakBadge.innerText = t.streak(streak);
+                streakBadge.classList.add('visible');
+            } else {
+                streakBadge.classList.remove('visible');
+            }
+
+            document.getElementById('question-text').innerText = qData.q;
+            
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+            
+            qData.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+                btn.onclick = () => selectOption(idx, btn);
+                optionsList.appendChild(btn);
+            });
+
+            const expBox = document.getElementById('explanation-box');
+            expBox.style.display = 'none';
+            expBox.innerText = '';
+            
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            nextBtn.innerText = currentIndex === questions.length - 1 ? t.finish : t.next;
         }
-        function selectAnswer(selectedIndex, btnElement) {
-            const q = shuffledQuestions[currentQuestionIndex];
-            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
-            userAnswers.push({ q: q[currentLang].q, correct: q.shuffledOptions[q.newCorrect] });
-            if (selectedIndex === q.newCorrect) { btnElement.classList.add('correct'); score++; } else { btnElement.classList.add('wrong'); document.querySelectorAll('.option-btn')[q.newCorrect].classList.add('correct'); }
-            document.getElementById('next-btn').style.display = 'block';
+
+        function selectOption(selectedIdx, clickedBtn) {
+            if (answered) return;
+            answered = true;
+            
+            const qObj = questions[currentIndex];
+            const qData = qObj[currentLang];
+            const correctIdx = qObj.correct;
+            const allBtns = document.querySelectorAll('.option-btn');
+            const card = document.getElementById('quiz-screen');
+
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === correctIdx) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (selectedIdx === correctIdx) {
+                score++;
+                streak++;
+                card.classList.add('glow-correct');
+            } else {
+                streak = 0;
+                clickedBtn.classList.add('wrong');
+                card.classList.add('glow-wrong');
+                userMistakes.push({
+                    qIndex: currentIndex,
+                    chosenIndex: selectedIdx
+                });
+            }
+
+            const streakBadge = document.getElementById('streak-badge');
+            if (streak >= 2) {
+                streakBadge.innerText = uiText[currentLang].streak(streak);
+                streakBadge.classList.add('visible');
+            } else {
+                streakBadge.classList.remove('visible');
+            }
+
+            const expBox = document.getElementById('explanation-box');
+            expBox.innerText = `💡 ${qData.exp}`;
+            expBox.style.display = 'block';
+            document.getElementById('next-btn').disabled = false;
         }
-        function nextQuestion() { currentQuestionIndex++; if (currentQuestionIndex < 15) renderQuestion(); else showResults(); }
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+
         function showResults() {
-            document.getElementById('quiz-content').style.display = 'none'; document.getElementById('result-screen').style.display = 'block'; document.getElementById('progress-bar').style.width = '100%'; document.getElementById('score-display').innerText = `${score} / 15`;
-            document.getElementById('feedback-text').innerText = (currentLang === 'be' ? (score <= 8 ? "Табе варта перачытаць твор." : "Выдатны вынік!") : (score <= 8 ? "Тебе стоит перечитать произведение." : "Отличный результат!"));
-            const list = document.getElementById('review-list'); list.innerHTML = '';
-            userAnswers.forEach((ans, i) => { const div = document.createElement('div'); div.className = 'review-item'; div.innerHTML = `<div class="review-q">${i + 1}. ${ans.q}</div><div class="review-a">✔️ ${ans.correct}</div>`; list.appendChild(div); });
+            const t = uiText[currentLang];
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            
+            document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
+            
+            const rankObj = t.ranks.find(r => score >= r.min);
+            document.getElementById('result-rank').innerText = rankObj ? rankObj.text : '';
+            
+            renderMistakes();
         }
-        window.onload = function() { applyTheme(); updateLangUI(); startQuiz(); };
+
+        function renderMistakes() {
+            const t = uiText[currentLang];
+            const list = document.getElementById('mistakes-list');
+            list.innerHTML = '';
+            
+            if (userMistakes.length === 0) {
+                list.innerHTML = `<p style="color: var(--correct); font-weight: 600;">${t.noMistakes}</p>`;
+                return;
+            }
+            
+            userMistakes.forEach(item => {
+                const qObj = questions[item.qIndex];
+                const qData = qObj[currentLang];
+                const div = document.createElement('div');
+                div.className = 'mistake-item';
+                div.innerHTML = `
+                    <div class="mistake-q">${item.qIndex + 1}. ${qData.q}</div>
+                    <div class="mistake-your">${t.yourAns}${qData.options[item.chosenIndex]}</div>
+                    <div class="mistake-right">${t.rightAns}${qData.options[qObj.correct]}</div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function restartQuiz() {
+            initQuiz();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'be' ? 'ru' : 'be';
+            updateStaticUI();
+            if (document.getElementById('result-screen').style.display === 'block') {
+                showResults();
+            } else {
+                renderQuestion();
+            }
+        }
+
+        // Анимация тлеющих искр пепла на Canvas
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class EmberParticle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.8 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = -(Math.random() * 0.7 + 0.2);
+                this.alpha = Math.random() * 0.65 + 0.2;
+                this.isGold = Math.random() > 0.55;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < -10) {
+                    this.y = canvas.height + 10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.isGold
+                    ? `rgba(245, 158, 11, ${this.alpha})`
+                    : `rgba(231, 76, 60, ${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 70; i++) particles.push(new EmberParticle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Запуск
+        updateStaticUI();
+        initQuiz();
     </script>
 </body>
 </html>
