@@ -284,45 +284,45 @@
         </div>
     </div>
 
-    <div class="page-header">
+    <header class="page-header">
         <h1 id="page-title">Тэст: Знак Бяды</h1>
         <p id="page-subtitle">Васіль Быкаў · 20 пытанняў паводле аповесці</p>
-    </div>
+    </header>
 
-    <!-- Экран з пытаннямі -->
-    <div class="quiz-card" id="quiz-screen">
-        <div class="quiz-meta">
-            <span id="question-counter">Пытанне 1 з 20</span>
-            <span class="streak-badge" id="streak-badge">🔥 2 запар!</span>
-        </div>
-        
-        <div class="progress-track">
-            <div class="progress-fill" id="progress-fill"></div>
+    <main class="quiz-card" id="quiz-card">
+        <div id="quiz-screen">
+            <div class="quiz-meta">
+                <span id="question-counter">Пытанне 1 з 20</span>
+                <span class="streak-badge" id="streak-badge">🔥 2 запар!</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="question-text" id="question-text">Загрузка пытання...</div>
+            <div class="options-list" id="options-list"></div>
+            <div class="explanation-box" id="explanation-box"></div>
+
+            <div class="actions-row">
+                <button class="btn-primary" id="next-btn" disabled onclick="nextQuestion()">Далей →</button>
+            </div>
         </div>
 
-        <div class="question-text" id="question-text">Загрузка пытання...</div>
-        
-        <div class="options-list" id="options-list"></div>
-        
-        <div class="explanation-box" id="explanation-box"></div>
+        <div class="result-screen" id="result-screen">
+            <h2 id="result-heading">Тэст скончаны!</h2>
+            <div class="result-score" id="result-score">0 / 20</div>
+            <div class="result-rank" id="result-rank">Знаўца твора</div>
 
-        <div class="actions-row">
-            <button class="btn-primary" id="next-btn" disabled>Далей →</button>
-        </div>
-    </div>
+            <div>
+                <button class="btn-primary" onclick="restartQuiz()" id="restart-btn">↻ Пачаць спачатку</button>
+            </div>
 
-    <!-- Экран вынікаў -->
-    <div class="quiz-card result-screen" id="result-screen">
-        <h2 id="result-heading">Тэст скончаны!</h2>
-        <div class="result-score" id="result-score">0 / 20</div>
-        <div class="result-rank" id="result-rank">Знаўца твора</div>
-        <button class="btn-primary" id="restart-btn" onclick="restartQuiz()">↻ Пачаць спачатку</button>
-        
-        <div class="mistakes-section">
-            <h3 id="mistakes-title">Разбор памылак</h3>
-            <div id="mistakes-list"></div>
+            <div class="mistakes-section" id="mistakes-section">
+                <h3 id="mistakes-title">Разбор памылак</h3>
+                <div id="mistakes-list"></div>
+            </div>
         </div>
-    </div>
+    </main>
 
     <script>
         const urlParams = new URLSearchParams(window.location.search);
@@ -424,7 +424,7 @@
                 correct: 1
             },
             {
-                be: { q: 'Хто з мясцовых жыхароў стаў паліцаем і асабліва жорстка здзекаваўся з землякоў?', options: ['Камісар Левановіч', 'Гуж (сын раскулачанага селяніна)', 'Пастушок Янка', 'Сын Петрака Федзя'], exp: 'Гуж, азлоблены на ўвесь свет, пайшоў служыць акупантам і стаў галоўным катам для аднавяскоўцаў.' },
+                be: { q: 'Хто з мясцовых жыхароў стаў паліцаем і асабліва жорстка здзекаваўся з землякоў?', options: ['Камісар Левановіч', 'Гуж (сын раскулачанага селяніна)', 'Пастушок Янка', 'Сын Петрака Федзя'], exp: 'Гуж, азлоблены на ўвесь свет, пайшоў служыць акупантам і стаў галоўным катом для аднавяскоўцаў.' },
                 ru: { q: 'Кто из местных жителей стал полицаем и особенно жестоко издевался над земляками?', options: ['Комиссар Левонович', 'Гуж (сын раскулаченного крестьянина)', 'Пастушок Янка', 'Сын Петрока Федя'], exp: 'Гуж, озлобленный на весь свет, пошёл служить оккупантам и стал главным палачом для односельчан.' },
                 correct: 1
             },
@@ -543,7 +543,7 @@
             answered = false;
             const t = uiText[currentLang];
             const qData = questions[currentIndex][currentLang];
-            const card = document.getElementById('quiz-screen');
+            const card = document.getElementById('quiz-card');
             card.classList.remove('glow-correct', 'glow-wrong');
             
             document.getElementById('question-counter').innerText = t.counter(currentIndex + 1, questions.length);
@@ -587,7 +587,7 @@
             const qData = qObj[currentLang];
             const correctIdx = qObj.correct;
             const allBtns = document.querySelectorAll('.option-btn');
-            const card = document.getElementById('quiz-screen');
+            const card = document.getElementById('quiz-card');
 
             allBtns.forEach((btn, idx) => {
                 btn.disabled = true;
@@ -624,19 +624,23 @@
             document.getElementById('next-btn').disabled = false;
         }
 
-        document.getElementById('next-btn').addEventListener('click', () => {
+        function nextQuestion() {
             if (currentIndex < questions.length - 1) {
                 currentIndex++;
                 renderQuestion();
             } else {
                 showResults();
             }
-        });
+        }
+
+        // Добавляем слушатель события для кнопки "Далее"
+        document.getElementById('next-btn').addEventListener('click', nextQuestion);
 
         function showResults() {
             const t = uiText[currentLang];
             document.getElementById('quiz-screen').style.display = 'none';
             document.getElementById('result-screen').style.display = 'block';
+            document.getElementById('quiz-card').classList.remove('glow-correct', 'glow-wrong');
             
             document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
             
